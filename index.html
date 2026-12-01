@@ -1176,6 +1176,34 @@
       venue: 'Martin\'s', city: 'Roanoke, VA',
       lineup: [ { name: 'Mojo Thunder', role: 'Headliner' } ],
       img: ''
+    },
+    {
+      name: 'Reggae Night',
+      date: '2026-12-05', start: '19:30', end: '01:30',
+      venue: 'Martin\'s Downtown', city: 'Roanoke, VA',
+      lineup: [ { name: 'Lazy Man Dub Band', role: 'Headliner' } ],
+      img: ''
+    },
+    {
+      name: 'Reggae Night',
+      date: '2026-12-10', start: '19:30', end: '01:30',
+      venue: 'Martin\'s Downtown', city: 'Roanoke, VA',
+      lineup: [],
+      img: ''
+    },
+    {
+      name: 'Ugly Sweater Party',
+      date: '2026-12-18', start: '19:30', end: '01:30',
+      venue: 'Martin\'s Downtown', city: 'Roanoke, VA',
+      lineup: [],
+      img: ''
+    },
+    {
+      name: 'Half Moon Christmas Jam',
+      date: '2026-12-19', start: '19:30', end: '01:30',
+      venue: 'Martin\'s Downtown', city: 'Roanoke, VA',
+      lineup: [],
+      img: ''
     }
   ];
 
@@ -1200,7 +1228,7 @@
           <span class="n-date"><span>${MON[dt.getMonth()]}</span><b>${dt.getDate()}</b><i>${DOW[dt.getDay()]}</i></span>
           <span class="n-mark">${esc(n.name)}</span></div>
         <div class="n-body">
-          <ul class="lineup" aria-label="Lineup">${lineup.map(b => `<li class="${b.role === 'Headliner' ? 'head' : ''}">${esc(b.name)}<span>${esc(b.role)}</span></li>`).join('')}</ul>
+          ${lineup.length ? `<ul class="lineup" aria-label="Lineup">${lineup.map(b => `<li class="${b.role === 'Headliner' ? 'head' : ''}">${esc(b.name)}<span>${esc(b.role)}</span></li>`).join('')}</ul>` : ''}
           <p class="n-meta"><b>${esc(n.venue)}</b> &middot; ${esc(n.city)}<br>Shadow from ${t12(n.start)} to about ${t12(n.end)} &middot; One-on-one</p>
           ${url ? `<a class="cta" href="${esc(url)}" target="_blank" rel="noopener">Book this night &#8599;</a>` : '<span class="cta" aria-disabled="true">Booking opens soon</span>'}
         </div>
@@ -1245,7 +1273,15 @@
   /* ===== Shows I've worked (for live multitrack requests). Newest can go anywhere; past dates only show up. ===== */
   const SHOWS_WORKED = [
     { name: 'Mojo Thunder at Martin\'s', date: '2026-11-07', venue: 'Martin\'s', city: 'Roanoke, VA',
-      bands: ['Mojo Thunder'] }
+      bands: ['Mojo Thunder'] },
+    { name: 'Reggae Night', date: '2026-12-05', venue: 'Martin\'s Downtown', city: 'Roanoke, VA',
+      bands: ['Lazy Man Dub Band'] },
+    { name: 'Reggae Night', date: '2026-12-10', venue: 'Martin\'s Downtown', city: 'Roanoke, VA',
+      bands: ['Reggae Night'] },
+    { name: 'Ugly Sweater Party', date: '2026-12-18', venue: 'Martin\'s Downtown', city: 'Roanoke, VA',
+      bands: ['Ugly Sweater Party'] },
+    { name: 'Half Moon Christmas Jam', date: '2026-12-19', venue: 'Martin\'s Downtown', city: 'Roanoke, VA',
+      bands: ['Half Moon Christmas Jam'] }
   ];
 
   (() => {
