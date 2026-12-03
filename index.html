@@ -56,7 +56,7 @@
     padding-block: 64px 48px; padding-inline: 16px;
     overflow-x: hidden;
   }
-  body.on-audio, body.on-multi { --accent: #7b7af7; --accent-rgb: 123,122,247; }
+  body.on-audio, body.on-multi, body.on-live, body.on-studio { --accent: #7b7af7; --accent-rgb: 123,122,247; }
   body.on-dev   { --accent: #8cff3d; --accent-rgb: 140,255,61; }
   body.on-dev .cta:not(.ghost):not([aria-disabled]) { color: #0d0d0d; }
   #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -413,6 +413,59 @@
   .mt-note { font-size: .8rem; line-height: 1.5; color: var(--faint); }
   #mt-opts-note { margin: -4px 0 12px; color: var(--muted); }
   .mt-opt.off { opacity: .35; cursor: not-allowed; }
+
+  /* live sound: gear choice + 3D stage */
+  .lv-opt { text-align: left; padding: 14px 16px; border-radius: 14px; border: 0; cursor: pointer; font: inherit; color: var(--ink); background: rgba(238,240,255,.04); box-shadow: inset 0 0 0 1px var(--ring); display: grid; gap: 4px; }
+  .lv-opt b { font-weight: 600; }
+  .lv-opt span { font-size: .84rem; color: var(--muted); line-height: 1.4; }
+  .lv-opt[aria-checked="true"] { background: rgba(var(--accent-rgb),.14); box-shadow: inset 0 0 0 2px var(--accent), 0 0 20px rgba(var(--accent-rgb),.3); }
+  .lv-note { margin-top: 14px; }
+  @media (min-width: 621px) { #lv-gear .lv-opt[data-v="have"] { grid-row: span 2; align-content: center; } }
+  #lv-have .mt-price, #lv-bring .mt-price { margin-top: 16px; }
+  .lv-pk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 4px; }
+  .lv-crowd { margin-top: 14px; padding: 14px 16px 10px; border-radius: 14px; background: rgba(238,240,255,.03); box-shadow: inset 0 0 0 1px var(--ring); }
+  .lv-crowd-h { font: 600 .6rem var(--hud); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .lv-cg { margin-bottom: 10px; }
+  .lv-cg > p { font-size: .8rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .lv-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: center; gap: 10px; margin-bottom: 5px; font-size: .74rem; color: var(--muted); }
+  .lv-track { position: relative; height: 20px; border-radius: 6px; background: repeating-linear-gradient(90deg, rgba(238,240,255,.07) 0 1px, transparent 1px 25%); }
+  .lv-bar { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: rgba(238,240,255,.16); display: flex; align-items: center; justify-content: center; font: 600 .7rem var(--body); color: var(--muted); white-space: nowrap; transition: background .3s, color .3s, box-shadow .3s; }
+  .lv-row.on { color: var(--ink); }
+  .lv-row.on .lv-bar { background: var(--accent); color: #0b0a1e; box-shadow: 0 0 14px rgba(var(--accent-rgb),.5); }
+  .lv-axis { display: flex; justify-content: space-between; margin-left: 128px; font-size: .64rem; color: var(--faint); }
+  @media (max-width: 620px) { .lv-row { grid-template-columns: 92px minmax(0, 1fr); } .lv-axis { margin-left: 102px; } }
+  .lv-pk button { text-align: left; padding: 12px 14px; border-radius: 14px; border: 0; cursor: pointer; font: inherit; color: var(--ink); background: rgba(238,240,255,.04); box-shadow: inset 0 0 0 1px var(--ring); display: grid; gap: 4px; }
+  .lv-pk b { font: 700 .95rem var(--display); letter-spacing: .04em; }
+  .lv-pk span { font-size: .8rem; color: var(--muted); line-height: 1.35; }
+  .lv-pk button[aria-checked="true"] { background: rgba(var(--accent-rgb),.14); box-shadow: inset 0 0 0 2px var(--accent), 0 0 20px rgba(var(--accent-rgb),.3); }
+  .lv-3d { position: relative; margin-top: 14px; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse at 50% 70%, rgba(var(--accent-rgb),.16), transparent 65%), #05050b; box-shadow: inset 0 0 0 1px var(--ring); touch-action: none; }
+  .lv-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  .lv-3d canvas:active { cursor: grabbing; }
+  .lv-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+  .lv-tools button { border: 0; cursor: pointer; padding: 6px 11px; border-radius: 999px; font: 600 .7rem var(--body); letter-spacing: .06em; color: var(--ink); background: rgba(10,10,22,.75); box-shadow: inset 0 0 0 1px var(--ring); }
+  .lv-tools button[aria-pressed="true"] { color: #0b0a1e; background: var(--accent); }
+  .lv-hint { position: absolute; left: 12px; bottom: 10px; font-size: .72rem; color: var(--faint); pointer-events: none; transition: opacity .6s; }
+  .lv-load { position: absolute; inset: 0; display: grid; place-items: center; font-size: .85rem; color: var(--muted); pointer-events: none; }
+  .lv-scale { margin-top: 8px; font-size: .76rem; color: var(--faint); }
+  .lv-spec { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lv-spec div { padding: 10px 12px; border-radius: 12px; background: rgba(238,240,255,.03); box-shadow: inset 0 0 0 1px var(--ring); }
+  .lv-spec dt { font: 600 .6rem var(--hud); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .lv-spec dd { font-size: .86rem; line-height: 1.45; color: var(--ink); }
+  .mt-fine a { color: var(--accent); }
+  @media (max-width: 620px) { .lv-pk { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lv-3d { aspect-ratio: 1 / 1.15; } .lv-spec { grid-template-columns: minmax(0, 1fr); } }
+
+  /* studio time: location + 3D room */
+  #st-loc .lv-opt small { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font: 600 .62rem var(--hud); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .st-soon { margin-top: 4px; padding: 18px; border-radius: 14px; display: grid; gap: 4px; text-align: center; background: rgba(238,240,255,.03); box-shadow: inset 0 0 0 1px var(--ring); }
+  .st-soon span { font-size: .85rem; color: var(--muted); }
+  .st-gear { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .st-gear > div { padding: 12px 14px; border-radius: 12px; background: rgba(238,240,255,.03); box-shadow: inset 0 0 0 1px var(--ring); }
+  .st-gear h4 { font: 600 .6rem var(--hud); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .st-gear ul { list-style: none; display: grid; gap: 5px; }
+  .st-gear li { font-size: .85rem; line-height: 1.4; color: var(--ink); padding-left: 14px; position: relative; }
+  .st-gear li::before { content: ''; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+  #st-about { color: var(--ink); font-size: .95rem; line-height: 1.5; opacity: 1; }
+  @media (max-width: 860px) { .st-gear { grid-template-columns: minmax(0, 1fr); } }
   /* two-planet home */
   main.system { max-width: 760px; margin-top: 64px; }
   main.system .planet { --size: clamp(160px, 21vw, 200px); }
@@ -936,12 +989,12 @@
     <section class="svc-grid">
       <article class="panel svc">
         <div class="svc-top"><span class="svc-icon"><svg><use href="#i-live"/></svg></span><h3>Live Audio Engineer<small>For your event</small></h3></div>
-        <a class="cta" href="#" data-book="live-event">Book for your event &#8599;</a>
+        <a class="cta" href="#live">Book for your event &#8594;</a>
       </article>
       <article class="panel svc">
         <div class="svc-top"><span class="svc-icon"><svg><use href="#i-mic"/></svg></span><h3>Studio Time<small>At Klean Studios</small></h3></div>
         <div class="ctas">
-          <a class="cta" href="#" data-book="studio-time">Book studio time &#8599;</a>
+          <a class="cta" href="#studio">Book studio time &#8594;</a>
           <a class="cta ghost" href="#" data-link="klean-site" target="_blank" rel="noopener">About Klean Studios</a>
         </div>
       </article>
@@ -1044,6 +1097,110 @@
   </div>
 </div>
 
+
+<!-- ================= LIVE SOUND FOR YOUR EVENT ================= -->
+<div class="view" id="livepage" hidden>
+  <a class="back" href="#audio" data-to="#audio">&larr; Back to Audio Engineer</a>
+  <header class="sub-head">
+    <p class="coords"><b>&#9679;</b> Live sound for your event <b>&#9679;</b></p>
+    <h2>Book live sound</h2>
+    <p class="tag">Tell me what's already at your event. If you need me to bring gear, see exactly what I bring, drawn to its real size, before you book.</p>
+  </header>
+  <div class="res mt">
+    <section class="panel mt-step">
+      <p class="mt-n"><b>1</b> What's at your event?</p>
+      <div class="mt-opts" id="lv-gear" role="radiogroup" aria-label="Who brings the sound system">
+        <button type="button" class="lv-opt" data-v="have" role="radio" aria-checked="false"><b>The venue has the full sound system</b><span>Speakers and something to mix on. I bring my ears and run it.</span></button>
+        <button type="button" class="lv-opt" data-v="console" role="radio" aria-checked="false"><b>The venue has speakers, but I need you to bring a mixer</b><span>I bring my Behringer X32 and mix through the venue's PA.</span></button>
+        <button type="button" class="lv-opt" data-v="full" role="radio" aria-checked="false"><b>I need you to bring the whole sound system</b><span>I bring my PA, subs and X32, set it all up, run it and pack it out.</span></button>
+      </div>
+    </section>
+
+    <section class="panel mt-step" id="lv-have" hidden>
+      <p class="mt-n"><b>2</b> What will I be mixing on?</p>
+      <div class="mt-chips" id="lv-desk" role="radiogroup" aria-label="What I'll mix on">
+        <button type="button" class="mt-chip" role="radio" aria-checked="false" data-v="Mixing console">A mixing console</button>
+        <button type="button" class="mt-chip" role="radio" aria-checked="false" data-v="Rack mixer + iPad / tablet">A rack + iPad or tablet</button>
+        <button type="button" class="mt-chip" role="radio" aria-checked="false" data-v="Not sure">Not sure</button>
+      </div>
+      <p class="mt-note lv-note">When you book, list the gear the venue has: the PA, the mixer, monitors, mics, stands and DI boxes.</p>
+      <div class="mt-price"><span>Engineer only</span><b id="lv-eng-price"></b><small id="lv-eng-sub"></small></div>
+    </section>
+
+    <section class="panel mt-step" id="lv-bring" hidden>
+      <p class="mt-n"><b>2</b> <span id="lv-bring-h">What I bring</span></p>
+      <div class="lv-pk" id="lv-cfg" role="radiogroup" aria-label="How many subs" hidden></div>
+      <div class="lv-3d" id="lv-3d">
+        <canvas id="lv-canvas" aria-label="3D view of the selected sound setup on a stage" role="img"></canvas>
+        <div class="lv-tools">
+          <button type="button" id="lv-labels" aria-pressed="true">Labels</button>
+          <button type="button" id="lv-reset">Reset view</button>
+        </div>
+        <p class="lv-hint" id="lv-hint">Drag to turn it &middot; scroll or pinch to zoom</p>
+        <p class="lv-load" id="lv-load">Loading the stage&hellip;</p>
+      </div>
+      <p class="lv-scale">My gear is drawn at its real size. The 6&nbsp;ft figure is there for scale, and the stage is an example size.</p>
+      <div class="lv-crowd" id="lv-crowd" hidden>
+        <p class="lv-crowd-h">How many people it covers</p>
+        <div id="lv-crowd-rows"></div>
+        <div class="lv-axis" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span></div>
+      </div>
+      <div class="lv-spec" id="lv-spec"></div>
+      <p class="mt-note lv-note" id="lv-bring-note"></p>
+      <div class="mt-price"><span id="lv-pk-name">Setup</span><b id="lv-pk-price"></b><small id="lv-pk-sub"></small></div>
+    </section>
+
+    <section class="panel mt-step mt-go" id="lv-go" aria-disabled="true">
+      <div><p class="mt-n"><b>3</b> Book the date</p><p class="mt-sum" id="lv-sum">Finish the steps above.</p>
+      <p class="price-note">Next you'll pick the date, start time and how long you need me, and tell me about the event and the gear that's there. I'll get back to you within 24 hours with a quote.</p></div>
+      <a class="cta" id="lv-send" href="#" aria-disabled="true">Pick a date &#8599;</a>
+    </section>
+    <p class="mt-fine">Not sure what you need? <a href="#" data-book="consult">Book a 20-minute audio consultation ($10)</a> and we'll work it out together.</p>
+  </div>
+</div>
+
+
+<!-- ================= STUDIO TIME ================= -->
+<div class="view" id="studiopage" hidden>
+  <a class="back" href="#audio" data-to="#audio">&larr; Back to Audio Engineer</a>
+  <header class="sub-head">
+    <p class="coords"><b>&#9679;</b> Studio time at Klean Studios <b>&#9679;</b></p>
+    <h2>Book studio time</h2>
+    <p class="tag">Two Klean Studios rooms around Roanoke. Pick one, walk around it in 3D and see everything that's in it before you book.</p>
+  </header>
+  <div class="res mt">
+    <section class="panel mt-step">
+      <p class="mt-n"><b>1</b> Pick a studio</p>
+      <div class="mt-opts" id="st-loc" role="radiogroup" aria-label="Studio location"></div>
+    </section>
+
+    <section class="panel mt-step" id="st-room" hidden>
+      <p class="mt-n"><b>2</b> <span id="st-room-h">The room</span></p>
+      <div class="lv-3d" id="st-3d">
+        <canvas id="st-canvas" aria-label="3D view of the studio room and its gear" role="img"></canvas>
+        <div class="lv-tools">
+          <button type="button" id="st-lights" aria-pressed="false">Lights off</button>
+          <button type="button" id="st-reset">Reset view</button>
+        </div>
+        <p class="lv-hint" id="st-hint">Drag to turn it &middot; scroll or pinch to zoom</p>
+        <p class="lv-load" id="st-load">Loading the room&hellip;</p>
+      </div>
+      
+      <div class="st-soon" id="st-soon" hidden><b>3D room coming soon</b><span>Photos of this room are on the way. You can still book it now.</span></div>
+      <div class="st-gear" id="st-gear"></div>
+      <p class="mt-note lv-note" id="st-about" hidden></p>
+      <div class="mt-price"><span id="st-price-name">Studio time</span><b id="st-price"></b><small id="st-price-sub"></small></div>
+    </section>
+
+    <section class="panel mt-step mt-go" id="st-go" aria-disabled="true">
+      <div><p class="mt-n"><b>3</b> Book the date</p><p class="mt-sum" id="st-sum">Pick a studio above.</p>
+      <p class="price-note">Next you'll pick the date, start time and how long you need the room, and tell me about the session. I'll confirm within 24 hours.</p></div>
+      <a class="cta" id="st-send" href="#" aria-disabled="true">Pick a date &#8599;</a>
+    </section>
+    <p class="mt-fine"><a href="#" data-link="klean-site" target="_blank" rel="noopener">More about Klean Studios &#8599;</a></p>
+  </div>
+</div>
+
 <!-- ================= WEB & APP DEVELOPER ================= -->
 <div class="view" id="devpage" hidden>
   <a class="back" href="#">&larr; Back to base</a>
@@ -1108,8 +1265,8 @@
   <div class="ch-head"><span class="ch-title" id="ch-title">Book a session</span><button type="button" class="ch-close" id="ch-close" aria-label="Close">&times;</button></div>
   <p class="ch-sub">Pick what you need. You'll choose a time on the next screen.</p>
   <div class="ch-group"><h3>Audio</h3><ul class="ch-list">
-    <li><a class="a" href="#" data-book="live-event"><span class="ch-ic"><svg><use href="#i-live"/></svg></span><span class="ch-txt"><b>Live Audio Engineer</b><span>Sound for your event</span></span><span class="ch-go">&#8599;</span></a></li>
-    <li><a class="a" href="#" data-book="studio-time"><span class="ch-ic"><svg><use href="#i-mic"/></svg></span><span class="ch-txt"><b>Studio Time</b><span>Recording at Klean Studios</span></span><span class="ch-go">&#8599;</span></a></li>
+    <li><a class="a" href="#live" data-close><span class="ch-ic"><svg><use href="#i-live"/></svg></span><span class="ch-txt"><b>Live Audio Engineer</b><span>Sound for your event</span></span><span class="ch-go">&#8599;</span></a></li>
+    <li><a class="a" href="#studio" data-close><span class="ch-ic"><svg><use href="#i-mic"/></svg></span><span class="ch-txt"><b>Studio Time</b><span>Recording at Klean Studios</span></span><span class="ch-go">&#8599;</span></a></li>
     <li><a class="a" href="#" data-book="mix-master"><span class="ch-ic"><svg><use href="#i-wave"/></svg></span><span class="ch-txt"><b>Mixing &amp; Mastering</b><span>Per project &middot; pick your due date</span></span><span class="ch-go">&#8599;</span></a></li>
     <li><a class="a" href="#multitracks" data-close><span class="ch-ic"><svg><use href="#i-layers"/></svg></span><span class="ch-txt"><b>Live Show Multitracks</b><span>Audio from a show you played</span></span><span class="ch-go">&#8594;</span></a></li>
     <li><a class="a" href="#" data-book="shadow"><span class="ch-ic"><svg><use href="#i-headphones"/></svg></span><span class="ch-txt"><b>Hands-On Shadowing</b><span>Learn beside me at a live gig</span></span><span class="ch-go">&#8599;</span></a></li>
@@ -1269,6 +1426,655 @@
     draw();
   })();
 
+
+
+  /* ===== Live sound: what I can bring. Fill in the real gear and price ranges here. =====
+     rig: what the 3D stage shows. tops/subs per side, poles: tops on poles over subs, monitors, mics, desk: 'rack' | 'compact' | 'console',
+     stage: example stage width x depth in feet. */
+  /* prices: hourly and day-rate ranges. Final price is a quote sent after booking. */
+  const LIVE_PRICE = { eng: { hr: '$30–$50', day: '$300–$500' }, gear: { hr: '$50–$100', day: '$500–$1,000' } };
+  const LIVE_INCL = 'Monitors, mics, mic stands, DI boxes and cables are included if you need them. Tell me what the venue already has when you book.';
+  const LIVE_RIG = {
+    engineerOnly: { price: LIVE_PRICE.eng, note: 'I run the system that is already there.' },
+    packages: [
+      { key: 'console', head: 'What I bring: my console', title: 'Engineer + my X32', price: LIVE_PRICE.gear,
+        sub: 'I bring the console and mix through the venue\'s PA.',
+        setup: () => 'Venue has speakers. Bring your Behringer X32.', short: () => 'Behringer X32 into the venue\'s PA',
+        specs: () => ({ Console: 'Behringer X32 digital mixer', Inputs: '32 mic / line inputs', Mixes: '16 mix buses for monitors and effects, 25 motorized faders', Size: 'About 35 × 21 in', 'From the venue': 'The PA speakers, and power at front of house' }),
+        note: LIVE_INCL + ' If front of house is far from the stage, tell me the distance so I bring the right cable run.',
+        rig: { venuePA: true, stage: [24, 16] } },
+      { key: 'full', head: 'What I bring: the full PA', title: 'Engineer + full PA', price: LIVE_PRICE.gear,
+        sub: 'Delivered, set up, run and packed out.',
+        configs: [
+          { key: '1', name: '2 tops + 1 sub', fit: 'Smaller rooms and parties', subs: 1, indoor: [150, 250], outdoor: [100, 150], lb: 220 },
+          { key: '2', name: '2 tops + 2 subs', fit: 'Bigger rooms and full bands', subs: 2, indoor: [250, 400], outdoor: [150, 250], lb: 300 }
+        ],
+        setup: c => `Bring the full PA: 2 VIO X12 tops, ${c.subs} KW181 sub${c.subs > 1 ? 's' : ''} and the X32.`,
+        short: c => `2 VIO X12 tops · ${c.subs} KW181 sub${c.subs > 1 ? 's' : ''} · X32`,
+        specs: c => ({ Tops: '2 × dB Technologies VIO X12: 12 in + 1.4 in, 900 W each, 132 dB max', Subs: `${c.subs} × QSC KW181: 18 in, 1000 W each, down to about 39 Hz`, Console: 'Behringer X32: 32 inputs, 16 mix buses', 'Fits about': `${c.indoor[0]}–${c.indoor[1]} people indoors, ${c.outdoor[0]}–${c.outdoor[1]} outdoors`, 'From the venue': 'Power on each side of the stage and at front of house' }),
+        note: LIVE_INCL,
+        rig: { venuePA: false, stage: [24, 16] } }
+    ]
+  };
+
+  (() => {
+    const st = { gear: null, desk: null, cfg: '2' };
+    const $ = id => document.getElementById(id);
+    const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const base = BOOKING.base.replace(/\/+$/, '');
+    const SOON = 'Price range coming soon';
+    const QUOTE = "After you book, I'll reach out with a quote for your event.";
+    const priceTxt = pr => `${pr.hr}/hr or ${pr.day}/day`;
+    $('lv-eng-price').textContent = `${LIVE_RIG.engineerOnly.price.hr} an hour`;
+    $('lv-eng-sub').textContent = `or ${LIVE_RIG.engineerOnly.price.day} day rate. ${LIVE_RIG.engineerOnly.note} ${QUOTE}`;
+    const full = LIVE_RIG.packages.find(k => k.configs);
+    $('lv-cfg').innerHTML = full.configs.map(c => `<button type="button" role="radio" aria-checked="false" data-v="${c.key}"><b>${esc(c.name)}</b><span>${esc(c.fit)}</span></button>`).join('');
+    const MAX = 400, bar = (r, on, lab) => `<div class="lv-row${on ? ' on' : ''}"><span>${esc(lab)}</span><div class="lv-track"><div class="lv-bar" style="left:${r[0] / MAX * 100}%;width:${(r[1] - r[0]) / MAX * 100}%">${r[0]}–${r[1]}</div></div></div>`;
+
+    const update = () => {
+      const pk = LIVE_RIG.packages.find(k => k.key === st.gear);
+      $('lv-have').hidden = st.gear !== 'have'; $('lv-bring').hidden = !pk;
+      document.querySelectorAll('#lv-gear .lv-opt').forEach(b => b.setAttribute('aria-checked', b.dataset.v === st.gear));
+      document.querySelectorAll('#lv-desk .mt-chip').forEach(b => b.setAttribute('aria-checked', b.dataset.v === st.desk));
+      const cfg = pk && pk.configs ? pk.configs.find(c => c.key === st.cfg) : null;
+      $('lv-cfg').hidden = !cfg; $('lv-crowd').hidden = !cfg;
+      document.querySelectorAll('#lv-cfg button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === st.cfg));
+      if (cfg) $('lv-crowd-rows').innerHTML = ['indoor', 'outdoor'].map(w => `<div class="lv-cg"><p>${w === 'indoor' ? 'Indoor venue' : 'Outdoor event'}</p>${full.configs.map(c => bar(c[w], c.key === st.cfg, c.name)).join('')}</div>`).join('');
+      if (pk) {
+        $('lv-bring-h').textContent = pk.head;
+        $('lv-spec').innerHTML = Object.entries(pk.specs(cfg)).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+        $('lv-bring-note').textContent = pk.note;
+        $('lv-pk-name').textContent = pk.title; $('lv-pk-price').textContent = `${pk.price.hr} an hour`; $('lv-pk-sub').textContent = `or ${pk.price.day} day rate. ${pk.sub} ${QUOTE}`;
+      }
+      const ready = (st.gear === 'have' && st.desk) || pk;
+      $('lv-go').setAttribute('aria-disabled', !ready);
+      const send = $('lv-send');
+      if (ready) {
+        const setup = pk ? pk.setup(cfg) : `Venue has the full sound system. I'll mix on: ${st.desk}`;
+        const price = pk ? pk.price : LIVE_RIG.engineerOnly.price;
+        $('lv-sum').innerHTML = pk ? `<b>${esc(pk.title)}</b><br>${esc(pk.short(cfg))}` : `<b>Engineer only</b><br>Mixing on: ${esc(st.desk)}`;
+        $('lv-sum').innerHTML += `<br><b class="mt-sum-p">${esc(priceTxt(price))}</b>, final quote after you book`;
+        const q = new URLSearchParams({ setup });
+        send.href = base ? `${base}/${BOOKING.types['live-event']}?${q}` : '#'; send.target = '_blank'; send.rel = 'noopener'; send.removeAttribute('aria-disabled');
+      } else { $('lv-sum').textContent = 'Finish the steps above.'; send.href = '#'; send.setAttribute('aria-disabled', 'true'); send.removeAttribute('target'); }
+    };
+    $('lv-send').addEventListener('click', e => { if ($('lv-send').getAttribute('aria-disabled')) e.preventDefault(); });
+    document.querySelectorAll('#lv-gear .lv-opt').forEach(b => b.addEventListener('click', () => {
+      st.gear = b.dataset.v;
+      update(); if (st.gear !== 'have') stage.open(st.gear);
+    }));
+    $('lv-cfg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.cfg = b.dataset.v; update(); stage.open(st.gear); });
+    document.querySelectorAll('#lv-desk .mt-chip').forEach(b => b.addEventListener('click', () => { st.desk = b.dataset.v; update(); }));
+
+    // ---------- the 3D stage (three.js, loaded only when needed) ----------
+    const stage = (() => {
+      const canvas = $('lv-canvas'), wrap = $('lv-3d');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let THREE, renderer, scene, cam, rigGroup, labelsOn = true, want = null, loading = null;
+      let theta = 0.62, phi = 1.05, dist = 34, target, dragging = false, touched = false, items = [], t0 = 0, raf = 0, visible = false;
+      const DEF = { theta: 0.62, phi: 1.05 };
+      const load = () => loading || (loading = new Promise((res, rej) => {
+        if (window.THREE) return res(window.THREE);
+        const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        sc.onload = () => res(window.THREE); sc.onerror = rej; document.head.appendChild(sc);
+      }));
+      const ACC = () => getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#7b7af7';
+      let dimMat, seamMat, edgeMat, bodyMat, darkMat, greyMat, figMat, glowMat, ghostMat, ghostEdge;
+      const mats = () => {
+        dimMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .7 });
+        seamMat = new THREE.LineBasicMaterial({ color: new THREE.Color(ACC()), transparent: true, opacity: .3 });
+        edgeMat = new THREE.LineBasicMaterial({ color: new THREE.Color(ACC()), transparent: true, opacity: .75 });
+        bodyMat = new THREE.MeshStandardMaterial({ color: 0x24243c, roughness: .5, metalness: .25 });
+        darkMat = new THREE.MeshStandardMaterial({ color: 0x07070d, roughness: .9 });
+        greyMat = new THREE.MeshStandardMaterial({ color: 0x9a9cc0, roughness: .35, metalness: .5 });
+        figMat = new THREE.MeshStandardMaterial({ color: 0x8f92c8, roughness: .7 });
+        glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(ACC()) });
+        ghostMat = new THREE.MeshBasicMaterial({ color: 0x8a8cb0, transparent: true, opacity: .07, depthWrite: false });
+        ghostEdge = new THREE.LineBasicMaterial({ color: 0x9a9cc0, transparent: true, opacity: .35 });
+      };
+      const solid = (geo, m = bodyMat, edges = true, em = edgeMat) => { const g = new THREE.Group(); g.add(new THREE.Mesh(geo, m)); if (edges) g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), em)); return g; };
+      const at = (o, x, y, z, ry = 0) => { o.position.set(x, y, z); o.rotation.y = ry; return o; };
+      let LS = 1;
+      const label = (text, sub) => {
+        const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 512; c.height = 128;
+        x.font = '600 44px system-ui, sans-serif'; const w = Math.max(x.measureText(text).width, sub ? (x.font = '400 30px system-ui, sans-serif', x.measureText(sub).width) : 0) + 40;
+        x.fillStyle = 'rgba(8,8,18,.82)'; const L = (512 - w) / 2; x.beginPath(); x.roundRect ? x.roundRect(L, 8, w, sub ? 112 : 70, 20) : x.rect(L, 8, w, sub ? 112 : 70); x.fill();
+        x.strokeStyle = ACC(); x.lineWidth = 3; x.stroke();
+        x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '600 44px system-ui, sans-serif'; x.fillText(text, 256, 58);
+        if (sub) { x.fillStyle = '#b8bad6'; x.font = '400 30px system-ui, sans-serif'; x.fillText(sub, 256, 100); }
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true }));
+        s.scale.set(6 * LS, 1.5 * LS, 1); s.userData.base = [6 * LS, 1.5 * LS]; s.renderOrder = 10; s.userData.label = true; return s;
+      };
+      // ---- gear ----
+      const TOP = { w: 1.12, h: 2.13, d: 1.46 }, SUB = { w: 1.69, h: 1.95, d: 2.49 }, POLE = 3;
+      const speaker = () => { const g = solid(new THREE.BoxGeometry(TOP.w, TOP.h, TOP.d)); const cone = new THREE.Mesh(new THREE.CylinderGeometry(.46, .46, .05, 28), darkMat); cone.rotation.x = Math.PI / 2; cone.position.set(0, -.3, TOP.d / 2 + .02); g.add(cone);
+        const horn = new THREE.Mesh(new THREE.BoxGeometry(.62, .3, .05), darkMat); horn.position.set(0, .62, TOP.d / 2 + .02); g.add(horn); return g; };
+      const sub = () => { const g = solid(new THREE.BoxGeometry(SUB.w, SUB.h, SUB.d)); const cone = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, .05, 32), darkMat); cone.rotation.x = Math.PI / 2; cone.position.set(0, .05, SUB.d / 2 + .02); g.add(cone); return g; };
+      const ghostPA = () => { const g = new THREE.Group(); g.add(at(solid(new THREE.BoxGeometry(SUB.w, SUB.h, SUB.d), ghostMat, true, ghostEdge), 0, SUB.h / 2, 0));
+        const pl = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, POLE, 8), ghostMat); pl.position.y = SUB.h + POLE / 2; g.add(pl);
+        g.add(at(solid(new THREE.BoxGeometry(TOP.w, TOP.h, TOP.d), ghostMat, true, ghostEdge), 0, SUB.h + POLE + TOP.h / 2, 0)); return g; };
+      const pole = h => { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, h, 10), greyMat); m.position.y = h / 2; g.add(m); return g; };
+      const rod = (p1, p2, r) => { const A = new THREE.Vector3(...p1), B = new THREE.Vector3(...p2), d = B.clone().sub(A);
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 8), greyMat); m.position.copy(A).add(B).multiplyScalar(.5);
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m; };
+      const tripod = h => { const g = new THREE.Group(), hub = 2.1, R = 1.35;
+        g.add(rod([0, 1.4, 0], [0, h, 0], .09));
+        for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3 + Math.PI / 6, fx = Math.cos(a) * R, fz = Math.sin(a) * R;
+          g.add(rod([0, hub, 0], [fx, 0, fz], .045));
+          g.add(rod([0, 1.4, 0], [fx * .55, hub * .45, fz * .55], .03)); }
+        return g; };
+      const wedge = () => { const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(1.5, 0); sh.lineTo(1.5, .55); sh.lineTo(.35, 1.05); sh.lineTo(0, 1.05); sh.lineTo(0, 0);
+        const geo = new THREE.ExtrudeGeometry(sh, { depth: 1.6, bevelEnabled: false }); geo.translate(-.75, 0, -.8); geo.rotateY(-Math.PI / 2); return solid(geo); };
+      const micStand = () => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.CylinderGeometry(.45, .5, .06, 20), greyMat); b.position.y = .03; g.add(b); g.add(pole(4.6));
+        const boom = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.6, 8), greyMat); boom.rotation.x = Math.PI / 2.6; boom.position.set(0, 4.85, .55); g.add(boom);
+        const mic = new THREE.Mesh(new THREE.CylinderGeometry(.09, .06, .55, 12), darkMat); mic.rotation.x = Math.PI / 2.6; mic.position.set(0, 5.15, 1.4); g.add(mic);
+        const grill = new THREE.Mesh(new THREE.SphereGeometry(.11, 12, 10), greyMat); grill.position.set(0, 5.27, 1.62); g.add(grill); return g; };
+      const table = (w, d) => { const g = new THREE.Group(); g.add(at(solid(new THREE.BoxGeometry(w, .12, d)), 0, 2.45, 0)); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 2.4, 8), greyMat); l.position.set(a * (w / 2 - .2), 1.2, b * (d / 2 - .2)); g.add(l); }); return g; };
+      const x32 = () => { const g = new THREE.Group(), w = 2.95, d = 1.73; g.add(table(4, 2.6));
+        const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(d, 0); sh.lineTo(d, .2); sh.lineTo(.5, .55); sh.lineTo(0, .62); sh.lineTo(0, 0);
+        const geo = new THREE.ExtrudeGeometry(sh, { depth: w, bevelEnabled: false }); geo.translate(-d / 2, 0, -w / 2); geo.rotateY(-Math.PI / 2); g.add(at(solid(geo), 0, 2.51, 0));
+        const scr = new THREE.Mesh(new THREE.PlaneGeometry(.75, .42), glowMat); scr.position.set(0, 3.08, -.45); scr.rotation.x = -.3; g.add(scr);
+        for (let i = 0; i < 25; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, .42), greyMat); f.position.set(-w / 2 + .18 + i * (w - .36) / 24, 2.82, .35); f.rotation.x = .2; g.add(f); }
+        return g; };
+      const desk = kind => { const g = new THREE.Group();
+        if (kind === 'rack') { g.add(table(3, 2)); g.add(at(solid(new THREE.BoxGeometry(1.6, .9, 1.4)), -.5, 2.96, 0)); const pad = solid(new THREE.BoxGeometry(.85, .06, .62), darkMat); pad.rotation.x = -.5; g.add(at(pad, .8, 2.75, .2));
+          const scr = new THREE.Mesh(new THREE.PlaneGeometry(.75, .54), glowMat); scr.rotation.x = -Math.PI / 2 - .5 + Math.PI; scr.rotation.x = -.5 - Math.PI / 2; scr.position.set(.8, 2.79, .21); g.add(scr); }
+        else { const w = kind === 'console' ? 4.2 : 2.6; g.add(table(w + .8, 2.6)); const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(2.1, 0); sh.lineTo(2.1, .25); sh.lineTo(0, .7); sh.lineTo(0, 0);
+          const geo = new THREE.ExtrudeGeometry(sh, { depth: w, bevelEnabled: false }); geo.translate(-1.05, 0, -w / 2); geo.rotateY(-Math.PI / 2); g.add(at(solid(geo), 0, 2.51, 0));
+          const scr = new THREE.Mesh(new THREE.PlaneGeometry(kind === 'console' ? 1.4 : .9, .5), glowMat); scr.position.set(0, 3.05, -.35); scr.rotation.x = -.35; scr.rotation.y = Math.PI; g.add(scr);
+          for (let i = 0; i < (kind === 'console' ? 16 : 8); i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(.06, .05, .5), greyMat); f.position.set(-w / 2 + .3 + i * (w - .6) / ((kind === 'console' ? 16 : 8) - 1), 2.95, .45); f.rotation.x = .2; g.add(f); } }
+        return g; };
+      const figure = () => { const g = new THREE.Group(), m = figMat, skin = new THREE.MeshStandardMaterial({ color: 0xd9dbf0, roughness: .7 });
+        const part = (geo, x, y, z, rz = 0, mat = m, sz = 1) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.rotation.z = rz; o.scale.z = sz; g.add(o); return o; };
+        const limb = (r1, r2, len) => new THREE.CylinderGeometry(r1, r2, len, 14);
+        part(new THREE.SphereGeometry(.36, 22, 18), 0, 5.6, 0, 0, skin, .95);           // head
+        part(new THREE.SphereGeometry(.37, 22, 18, 0, Math.PI * 2, 0, Math.PI / 2.1), 0, 5.66, -.02, 0, darkMat); // hair
+        part(limb(.14, .16, .35), 0, 5.12, 0, 0, skin);                                   // neck
+        part(limb(.62, .48, 1.75), 0, 4.08, 0, 0, m, .55);                                // torso
+        part(limb(.5, .52, .5), 0, 3.05, 0, 0, darkMat, .6);                              // hips / belt line
+        [-1, 1].forEach(s => {
+          part(new THREE.SphereGeometry(.2, 14, 12), s * .64, 4.86, 0);                   // shoulder
+          part(limb(.16, .13, 1.15), s * .74, 4.28, 0, s * .1);                           // upper arm
+          part(limb(.13, .1, 1.05), s * .82, 3.2, .05, s * .05, skin);                    // forearm
+          part(new THREE.SphereGeometry(.12, 12, 10), s * .85, 2.6, .06, 0, skin);        // hand
+          part(limb(.24, .17, 1.45), s * .27, 2.15, 0, 0, darkMat);                       // thigh
+          part(limb(.17, .12, 1.35), s * .27, .78, 0, 0, darkMat);                        // shin
+          const shoe = new THREE.Mesh(new THREE.BoxGeometry(.32, .2, .72), m); shoe.position.set(s * .27, .1, .14); g.add(shoe);
+        });
+        return g; };
+
+      const build = key => {
+        const pk = LIVE_RIG.packages.find(k => k.key === key), r = pk.rig, [SW, SD] = r.stage, H = 2, nSub = pk.configs ? pk.configs.find(c => c.key === st.cfg).subs : 0;
+        if (rigGroup) { scene.remove(rigGroup); rigGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map) o.material.map.dispose(); }); }
+        rigGroup = new THREE.Group(); items = [];
+        const add = (obj, delay, lab) => { obj.userData.d = delay; obj.scale.setScalar(.001); rigGroup.add(obj); items.push(obj); if (lab) { lab.userData.d = delay + .1; rigGroup.add(lab); items.push(lab); } return obj; };
+        const fz = SD / 2 + 20, sx = SW / 2 + 2, front = SD / 2 - 1.2, ty = SUB.h + POLE + TOP.h / 2;
+        target = new THREE.Vector3(0, 2.5, (fz - SD / 2) / 2); const narrow = cam.aspect < 1.3; dist = (20 + SW * 1.05) * (narrow ? 1.35 : 1); LS = (20 + SW * 1.05) / 34 * (narrow ? 1.75 : 1);
+        const line = pts => new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts.map(q => new THREE.Vector3(...q))), dimMat);
+        // a measured line with end ticks and its size in the middle
+        const dim = (p1, p2, tick, text, lp, d) => { const g = new THREE.Group(), T = (q, k) => q.map((v, j) => v + tick[j] * k);
+          g.add(line([p1, p2, T(p1, 1), T(p1, -1), T(p2, 1), T(p2, -1)])); add(g, d);
+          const l = label(text); l.userData.base = l.userData.base.map(v => v * .9); add(at(l, ...lp), d + .05); };
+        // stage deck, drawn as 4 x 8 ft platforms
+        const deck = solid(new THREE.BoxGeometry(SW, H, SD), new THREE.MeshStandardMaterial({ color: 0x101018, roughness: .9 })); deck.position.y = H / 2; add(deck, 0);
+        const seams = []; for (let x = -SW / 2 + 8; x < SW / 2 - .1; x += 8) seams.push([x, H + .02, -SD / 2], [x, H + .02, SD / 2]);
+        for (let z = -SD / 2 + 4; z < SD / 2 - .1; z += 4) seams.push([-SW / 2, H + .02, z], [SW / 2, H + .02, z]);
+        const sg = new THREE.Group(); sg.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seams.map(q => new THREE.Vector3(...q))), seamMat)); add(sg, .05);
+        add(at(label('Example stage', 'made of 4 × 8 ft decks'), -SW / 2 + 3, H + 1.2, -SD / 2 + .5), .05);
+        dim([-SW / 2, .05, SD / 2 + 3.4], [SW / 2, .05, SD / 2 + 3.4], [0, 0, .35], `${SW} ft wide`, [SW / 4, 1, SD / 2 + 3.8], .1);
+        dim([-SW / 2 - 1, .05, -SD / 2], [-SW / 2 - 1, .05, SD / 2], [.35, 0, 0], `${SD} ft deep`, [-SW / 2 - 1, 1, -SD / 4], .12);
+        dim([SW / 2 + .4, 0, SD / 2 + .4], [SW / 2 + .4, H, SD / 2 + .4], [.3, 0, 0], `${H} ft high`, [SW / 2 - .6, H + .9, SD / 2 + .6], .14);
+        // PA each side
+        [-1, 1].forEach((sd, i) => {
+          if (r.venuePA) { add(at(ghostPA(), sd * sx, 0, front), .2); if (i === 1) add(at(label("Venue's PA", 'not part of my gear'), sd * sx, ty + 2.4, front), .35); return; }
+          if (nSub === 1) add(at(tripod(ty - TOP.h / 2), sd * sx, 0, front), .2);
+          else { add(at(sub(), sd * sx, SUB.h / 2, front), .15); add(at(pole(POLE), sd * sx, SUB.h, front), .25); }
+          add(at(speaker(), sd * sx, ty, front), .3);
+          if (i === 1) {
+            add(at(label('VIO X12 top', '13.4 W × 25.5 H × 17.5 D in'), sd * sx, ty + 2.2, front), .4);
+            const tx = sd * (sx + 1.5), top = ty + TOP.h / 2;
+            dim([tx, 0, front], [tx, top, front], [.3, 0, 0], `${top.toFixed(1)} ft to the top`, [tx + 2.4, top - 1.4, front], .45);
+          }
+          if (i === 0 && nSub === 2) add(at(label('KW181 sub', '20.3 W × 23.4 H × 29.9 D in'), sd * sx, SUB.h + 1.6, front + 2.3), .45);
+        });
+        // one sub: on the floor, centered in front of the stage
+        if (nSub === 1 && !r.venuePA) { const sz = SD / 2 + SUB.d / 2 + .4; add(at(sub(), 0, SUB.h / 2, sz), .15); add(at(label('KW181 sub', '20.3 W × 23.4 H × 29.9 D in'), 0, SUB.h + 1.3, sz), .45); }
+        // front of house: the X32 faces the stage, about 20 ft back
+        add(at(x32(), 0, 0, fz, 0), .55);
+        add(at(label('Behringer X32', '35 in wide · front of house'), 0, 4.8, fz), .65);
+        // a 6 ft person on the stage for scale
+        add(at(figure(), -SW / 4, H, 1), .8); add(at(label('6 ft person', 'for scale'), -SW / 4, H + 7, 1), .85);
+        rigGroup.traverse(o => { if (o.userData.label) o.visible = labelsOn; });
+        scene.add(rigGroup);
+        t0 = performance.now();
+        if (!touched) { theta = cam.aspect < 1.3 ? .1 : DEF.theta; phi = cam.aspect < 1.3 ? .88 : DEF.phi; }
+        kick();
+      };
+      const resize = () => { const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+      const frame = now => {
+        raf = 0; if (!visible || !renderer) return;
+        const t = (now - t0) / 1000; let busy = false;
+        items.forEach(o => { const k = Math.min(1, Math.max(0, (t - (still ? 0 : o.userData.d)) / (still ? .001 : .45))); const e = k < 1 ? 1 - Math.pow(1 - k, 3) * (1 - k * .4) : 1; if (k < 1) busy = true; const v = Math.max(.001, e); if (o.userData.base) o.scale.set(o.userData.base[0] * v, o.userData.base[1] * v, 1); else o.scale.setScalar(v); });
+        if (!touched && !still && !dragging) { theta += .0016; busy = true; }
+        cam.position.set(target.x + dist * Math.sin(phi) * Math.sin(theta), target.y + dist * Math.cos(phi), target.z + dist * Math.sin(phi) * Math.cos(theta)); cam.lookAt(target);
+        renderer.render(scene, cam);
+        if (busy || dragging) raf = requestAnimationFrame(frame);
+      };
+      const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
+      const init = async () => {
+        THREE = await load(); mats();
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+        scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(38, 16 / 10, .5, 400);
+        scene.add(new THREE.HemisphereLight(0xc8ccff, 0x0a0a14, .9));
+        const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(10, 25, 22); scene.add(key);
+        const rim = new THREE.PointLight(new THREE.Color(ACC()), 1.2, 80); rim.position.set(0, 14, -14); scene.add(rim);
+        const grid = new THREE.GridHelper(120, 60, new THREE.Color(ACC()), 0x1c1c2e); grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
+        $('lv-load').hidden = true; resize();
+        new ResizeObserver(() => { resize(); kick(); }).observe(wrap);
+        new IntersectionObserver(es => { visible = es[0].isIntersecting && !document.getElementById('livepage').hidden; kick(); }).observe(wrap);
+        // drag to orbit, wheel / pinch to zoom
+        const pts = new Map(); let pinch = 0;
+        const stop = () => { touched = true; $('lv-hint').style.opacity = 0; };
+        canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); dragging = true; stop(); kick(); });
+        canvas.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const [px, py] = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+          if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) dist = Math.min(140, Math.max(14, dist * pinch / d)); pinch = d; }
+          else { theta -= (e.clientX - px) * .008; phi = Math.min(1.45, Math.max(.35, phi - (e.clientY - py) * .006)); } kick(); });
+        const up = e => { pts.delete(e.pointerId); pinch = 0; dragging = pts.size > 0; };
+        canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+        canvas.addEventListener('wheel', e => { e.preventDefault(); stop(); dist = Math.min(140, Math.max(14, dist * (1 + e.deltaY * .001))); kick(); }, { passive: false });
+        $('lv-reset').addEventListener('click', () => { touched = false; if (want) build(want); });
+        $('lv-labels').addEventListener('click', () => { labelsOn = !labelsOn; $('lv-labels').setAttribute('aria-pressed', labelsOn); rigGroup && rigGroup.traverse(o => { if (o.userData.label) o.visible = labelsOn; }); kick(); });
+        window.addEventListener('live:open', () => { visible = true; kick(); });
+      };
+      let ready = null;
+      return { open: key => { want = key; visible = true;
+        (ready || (ready = init().catch(() => { $('lv-load').textContent = 'The 3D view could not load here. The gear list below has every detail.'; }))).then(() => { if (renderer && want) { resize(); build(want); } }); } };
+    })();
+    update();
+  })();
+
+
+  /* ===== Studio time: the rooms. Gear names come from photos; fill in exact models and prices here. ===== */
+  const KLEAN_LOGO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCAJAA8ADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4Inmk86T94/3j/EfWo/Ol/wCej/8AfRpZ/wDXyf7x/nUdAD/Ol/56P/30aPOl/wCej/8AfRplFAD/ADpf+ej/APfRo86X/no//fRplFAD/Ol/56P/AN9Gjzpf+ej/APfRplFAD/Ol/wCej/8AfRo86X/no/8A30aZRQA/zpf+ej/99Gjzpf8Ano//AH0aZRQA/wA6X/no/wD30aPOl/56P/30aZRQA/zpf+ej/wDfRo86X/no/wD30aZRQA/zpf8Ano//AH0aPOl/56P/AN9GmUUAP86X/no//fRo86X/AJ6P/wB9GmUUAP8AOl/56P8A99Gjzpf+ej/99GmUUAP86X/no/8A30aPOl/56P8A99GmUUAP86X/AJ6P/wB9Gjzpf+ej/wDfRplFAD/Ol/56P/30aPOl/wCej/8AfRplFAD/ADpf+ej/APfRo86X/no//fRplFAD/Ol/56P/AN9Gjzpf+ej/APfRplFAD/Ol/wCej/8AfRo86X/no/8A30aZRQA/zpf+ej/99Gjzpf8Ano//AH0aZRQA/wA6X/no/wD30aPOl/56P/30aZRQA/zpf+ej/wDfRo86X/no/wD30aZRQA/zpf8Ano//AH0aPOl/56P/AN9GmUUAP86X/no//fRo86X/AJ6P/wB9GmUUAP8AOl/56P8A99Gjzpf+ej/99GmUUAP86X/no/8A30aPOl/56P8A99GmUUAP86X/AJ6P/wB9Gjzpf+ej/wDfRplFAD/Ol/56P/30aPOl/wCej/8AfRplFAD/ADpf+ej/APfRo86X/no//fRplFAD/Ol/56P/AN9Gjzpf+ej/APfRplFAD/Ol/wCej/8AfRo86X/no/8A30aZRQA/zpf+ej/99Gjzpf8Ano//AH0aZRQA/wA6X/no/wD30aPOl/56P/30aZRQA/zpf+ej/wDfRo86X/no/wD30aZRQA/zpf8Ano//AH0aPOl/56P/AN9GmUUAP86X/no//fRo86X/AJ6P/wB9GmUUAP8AOl/56P8A99Gjzpf+ej/99GmUUAP86X/no/8A30aPOl/56P8A99GmUUAP86X/AJ6P/wB9Gjzpf+ej/wDfRplFAD/Ol/56P/30aPOl/wCej/8AfRplFAD/ADpf+ej/APfRo86X/no//fRplFAD/Ol/56P/AN9Gjzpf+ej/APfRplFAD/Ol/wCej/8AfRo86X/no/8A30aZRQA/zpf+ej/99Gjzpf8Ano//AH0aZRQA/wA6X/no/wD30aPOl/56P/30aZRQA/zpf+ej/wDfRo86X/no/wD30aZRQA/zpf8Ano//AH0aPOl/56P/AN9GmUUAP86X/no//fRo86X/AJ6P/wB9GmUUAP8AOl/56P8A99Gjzpf+ej/99GmUUAP86X/no/8A30aPOl/56P8A99GmUUAP86X/AJ6P/wB9Gjzpf+ej/wDfRplFAD/Ol/56P/30aPOl/wCej/8AfRplFAD/ADpf+ej/APfRo86X/no//fRplFAD/Ol/56P/AN9Gjzpf+ej/APfRplFAD/Ol/wCej/8AfRo86X/no/8A30aZRQA/zpf+ej/99Gjzpf8Ano//AH0aZRQA/wA6X/no/wD30aPOl/56P/30aZRQA/zpf+ej/wDfRo86X/no/wD30aZRQA/zpf8Ano//AH0aPOl/56P/AN9GmUUAP86X/no//fRo86X/AJ6P/wB9GmUUAP8AOl/56P8A99Gjzpf+ej/99GmUUAP86X/no/8A30alt55fPi/eP98fxH1qvUlv/r4v98fzoAJ/9fJ/vH+dR1JP/r5P94/zqOgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKkt/wDXxf74/nUdSW/+vi/3x/OgAn/18n+8f51HUk/+vk/3j/Oo6ACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAqS3/ANfF/vj+dR1Jb/6+L/fH86ACf/Xyf7x/nUdST/6+T/eP86joAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACpLf8A18X++P51HUlv/r4v98fzoAJ/9fJ/vH+dR1JP/r5P94/zqOgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKkt/wDXxf74/nUdSW/+vi/3x/OgAn/18n+8f51HUk/+vk/3j/Oo6ACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK+pbb9gD4t3dtDcRv4d8uZA65v2zgjI/wCWdfLQ6j61+9mg/wDID0z/AK9ov/QRQB+Xv/Dvj4vf3/Dn/ge3/wAbo/4d8fF7+/4c/wDA9v8A43X6pUUAflLf/sC/FrTrG6vJn8O+TbRNK+2/YnaoJOP3foK+Xa/ePxd/yKmu/wDXjP8A+i2r8HBQLqFFFFAwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKkt/wDXxf74/nUdSW/+vi/3x/OgAn/18n+8f51HUk/+vk/3j/Oo6ACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAB1H1r97NB/5Aemf9e0X/oIr8Ex1H1r97NB/5Aemf9e0X/oIoA0KKKKAMbxd/wAiprv/AF4z/wDotq/BwV+8fi7/AJFTXf8Arxn/APRbV+DgoF1CiiigYUUUAZIA5J7UAFFej+BPgJ8SfiSQ3hvwhqd1bH/l7kj8i36j/lrJtUnkcAk+1e7eF/8Agnd8SdVkRtc1XQ9Gt2Qk4la5lVuwKqAv4hqAufIVFfYHxY/YZl+E3wr8QeMb3xil/c6UsbrbQWZjSQPKkfLFiR9/P4V8f0AFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABUlv/r4v98fzqOpLf/Xxf74/nQAT/wCvk/3j/Oo6kn/18n+8f51HQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAAOo+tfvZoP8AyA9M/wCvaL/0EV+CY6j61+9mg/8AID0z/r2i/wDQRQBoUUUUAY3i7/kVNd/68Z//AEW1fg4K/ePxd/yKmu/9eM//AKLavwcFAuoUU6KJ5pEiiRnkchVRRksT0AHc1+h37MP7EFpp9vZ+LvifZLc3zqJLXQJhmODuGnH8Tf7B4GecngAz5v8Agb+yN45+NAg1Ly10Pwu5ydTvUOZRkZ8qPq/14Xg81+gvwp/ZF+GfwrjtZ4dIXWdbgJb+09UAlfcc8qn3Fx0GBnjrnmvdY40ijWONVRFGFVRgAegFOoFYRVCKFUAKBgAdBS0UUDPCv2yf+TafHn/XG2/9Koa/Hiv2H/bJ/wCTafHn/XG2/wDSqGvx4oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACpLf/Xxf74/nUdSW/wDr4v8AfH86ACf/AF8n+8f51HUk/wDr5P8AeP8AOo6ACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAB1H1r97NB/wCQHpn/AF7Rf+givwTHUfWv3s0H/kB6Z/17Rf8AoIoA0KKKKAMbxd/yKmu/9eM//otq/BwV+8fi7/kVNd/68Z//AEW1fl7+xT8BIvix45k8Qa3Asnhbw46SSROuVu7g8pH6FRjcw9MDvwC6nv37GP7KUXhqzsfiL40sW/t6cebpmn3CY+xoekrA/wDLRhyAfuj3PH27SKoVQqgBQMADtS0DCiiigAoryf4vftGeAvgrAyeItV8zVjH5kWl2Y8y5k4OPl6KDjqxAr4p+IH/BRTxpq87w+DdD0/QrIH5Z7sfarluTzzhFBGONrcj71AH1z+2T/wAm0+PP+uNt/wClUNfjxXqvjr9pH4ofEfSZtJ8ReLLq50udQs1pGiRRSgMGG5UAzgqDz6V5VQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFSW/+vi/3x/Oo6kt/wDXxf74/nQAT/6+T/eP86jqSf8A18n+8f51HQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAAOo+tfvZoP/ACA9M/69ov8A0EV+CY6j61+9mg/8gPTP+vaL/wBBFAGhRRRQBl+JLaW98O6vbQJvnntJo41H8TFCAPzNcX8CPhhB8IfhdoPhdAhu4IvNvZFGPMuH+aQ++D8oPoor0iigVgooooGFfGn7WP7Y/wDwru4n8GeALqCbxQhK32o7Vlj08/8APNQchpfXIIXoQTkD7EvbdruzuLdJ5Ld5Y2QTRY3xkjG5c5GR1FfnD8Yv+Cf/AIt0yfUdb8F61/wkkLEzvaXxEd87HliG+5IScn+E84wT1BHxjqOo3mr3099qF3Pd3twxeWe4kLySMepLHkmq1aGt6FqfhvU59M1jT7nT9Rt22y211GY5EPuDWfQMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAqS3/18X++P51HUlv/AK+L/fH86ACf/Xyf7x/nUdST/wCvk/3j/Oo6ACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAB1H1r97NB/5Aemf9e0X/AKCK/BMdR9a/ezQf+QHpn/XtF/6CKANCiiigAooooAKKKKACiiigDzb4t/AnwV8adJaz8T6WrXaKRBqNviO6tzg4Kv3HOdrZU+lflx8f/wBmjxT8CNVL3SNqPhm4ci11aFDs68JIP4Hx26HsTX7IVna9oOmeJ9HvdH1iyhvtMvYjDPbTruSRD1B/x6igR+ClFfRP7U/7Md78CteXUdLMt54K1KQi0uH5e1fr5Mh9f7rdwPUGvnagYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFSW/8Ar4v98fzqOpLf/Xxf74/nQAT/AOvk/wB4/wA6jqSf/Xyf7x/nUdABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAA6j61+9mg/8gPTP+vaL/0EV+CY6j61+9mg/wDID0z/AK9ov/QRQBoUUUUAVtQvY9NsLq9mDGK2ieZwoydqgk4/KvibWv8AgpR4atwn9i+BdXvTk7vtl5HbADtjaJM/pX2T4u/5FTXf+vGf/wBFtX4OCgXU/RXRv+ClWgTyONY8AanZxgfKbO/juST7hkjx+Zr2fwD+2b8JPHsi26682jXp6QaxH5Gfo+Sh+m7NfkHRQM/fi3uIbuCOe3lSaCVQySRsGVgehBHBFSV+NXwU/ac8c/BK9iTTb5tR8P5/e6NeuWhYdyh6xt7rx6g1+qHwc+NXhf42+F01rw7dfvY8Ld2EpAntJP7rD09GHB/MAEei0UUUDOf8beC9G+IXhfUvDmv2iXWmahEY5EYDKkjh1PZgeQexFfjJ8avhTqfwa+IWq+FtQDvFC/mWdyw4ubdidj/XHB9CDX7d18vftw/BhPiP8L5fEWnWqv4j8LhrpHGd8trjMsfHXoHHupAxuOQR+UlFFFAwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAqS3/ANfF/vj+dR1Jb/6+L/fH86ACf/Xyf7x/nUdST/6+T/eP86joAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAHUfWv3s0H/kB6Z/17Rf+givwTHUfWv3s0H/kB6Z/17Rf+gigDQooooAxvF3/ACKmu/8AXjP/AOi2r8HBX7x+Lv8AkVNd/wCvGf8A9FtX4OCgXUKKKKBhXffB74t698F/Gtn4l0KUkofLurRj+7u4SfmjYfqD2IBrgaKAP3Z8BeN9I+I/hHSfE+hz+bp2pQiVMkbkP8SNjoynII9RXR1+df8AwTs+K0tnrusfDi9lX7JfRtqNhvbkSoAJEUe6fNj/AGCa/RSgEFR3FvFdQSwTIHhlUo6N0ZSMEflUlFAH4jfHTwD/AMKx+LXivwuisttY3bG23dTA4Dx/+OMteeV9uf8ABSPwwln448HeI44gp1Gwks5WUfeaF9wJ98TYz6L7V8R0AgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAqS3/18X++P51HUlv8A6+L/AHx/OgAn/wBfJ/vH+dR1JP8A6+T/AHj/ADqOgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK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Xp2jHw14VUrZHIuLrvL6gE8nPc/gK2wWXyyuqsZjrR5NVG6bk+lrN6X3YpT51yxOD1e8Goaxe3Y+7PO7j6E16N8b/wDkJ6N/17N/6FXlg6ivT/jVPFPqWjmKWOQC3YEowbHze1cuFqOeX4yUt24P/wAmY2rTiZ3w98bR6SX0XV8S6HeZUiTkQk9T/unv+ddNo/giTwp8RtNltyZdKufMMEvXb8pO0n+vcV41Xrnws+IItzFoWqzYhJ22s8h4Q/3CfT0/Ku3I8dSrTpYbGOzg04S7a/C/J9OzJqxaTcTgfG3/ACN2tf8AXy/86wa3fGjK/izWGVgym5cgqcg81hV8/jv96q/4n+bNY/CgooorlKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACpLf8A18X++P51HUlv/r4v98fzoAJ/9fJ/vH+dR1JP/r5P94/zqOgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKADiiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKkt/8AXxf74/nUdSW/+vi/3x/OgAn/ANfJ/vH+dR1JP/r5P94/zqOgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKkt/8AXxf74/nUdSW/+vi/3x/OgAn/ANfJ/vH+dR1JP/r5P94/zqOgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKkt/8AXxf74/nUdSW/+vi/3x/OgAn/ANfJ/vH+dR1JP/r5P94/zqOgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKkt/8AXxf74/nUdSW/+vi/3x/OgAn/ANfJ/vH+dR1JP/r5P94/zqOgAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKkt/8AXxf74/nUdSW/+vi/3x/OgAn/ANfJ/vH+dR1ZntpvPk/cyfeP8J9aj+zTf88ZP++TQBFRUv2ab/njJ/3yaPs03/PGT/vk0ARUVL9mm/54yf8AfJo+zTf88ZP++TQBFRUv2ab/AJ4yf98mj7NN/wA8ZP8Avk0ARUVL9mm/54yf98mj7NN/zxk/75NAEVFS/Zpv+eMn/fJo+zTf88ZP++TQBFRUv2ab/njJ/wB8mj7NN/zxk/75NAEVFS/Zpv8AnjJ/3yaPs03/ADxk/wC+TQBFRUv2ab/njJ/3yaPs03/PGT/vk0ARUVL9mm/54yf98mj7NN/zxk/75NAEVFS/Zpv+eMn/AHyaPs03/PGT/vk0ARUVL9mm/wCeMn/fJo+zTf8APGT/AL5NAEVFS/Zpv+eMn/fJo+zTf88ZP++TQBFRUv2ab/njJ/3yaPs03/PGT/vk0ARUVL9mm/54yf8AfJo+zTf88ZP++TQBFRUv2ab/AJ4yf98mj7NN/wA8ZP8Avk0ARUVL9mm/54yf98mj7NN/zxk/75NAEVFS/Zpv+eMn/fJo+zTf88ZP++TQBFRUv2ab/njJ/wB8mj7NN/zxk/75NAEVFS/Zpv8AnjJ/3yaPs03/ADxk/wC+TQBFRUv2ab/njJ/3yaPs03/PGT/vk0ARUVL9mm/54yf98mj7NN/zxk/75NAEVFS/Zpv+eMn/AHyaPs03/PGT/vk0ARUVL9mm/wCeMn/fJo+zTf8APGT/AL5NAEVFS/Zpv+eMn/fJo+zTf88ZP++TQBFRUv2ab/njJ/3yaPs03/PGT/vk0ARUVL9mm/54yf8AfJo+zTf88ZP++TQBFRUv2ab/AJ4yf98mj7NN/wA8ZP8Avk0ARUVL9mm/54yf98mj7NN/zxk/75NAEVFS/Zpv+eMn/fJo+zTf88ZP++TQBFRUv2ab/njJ/wB8mj7NN/zxk/75NAEVFS/Zpv8AnjJ/3yaPs03/ADxk/wC+TQBFRUv2ab/njJ/3yaPs03/PGT/vk0ARUVL9mm/54yf98mj7NN/zxk/75NAEVFS/Zpv+eMn/AHyaPs03/PGT/vk0ARUVL9mm/wCeMn/fJo+zTf8APGT/AL5NAEVFS/Zpv+eMn/fJo+zTf88ZP++TQBFRUv2ab/njJ/3yaPs03/PGT/vk0ARUVL9mm/54yf8AfJo+zTf88ZP++TQBFRUv2ab/AJ4yf98mj7NN/wA8ZP8Avk0ARUVL9mm/54yf98mj7NN/zxk/75NAEVFS/Zpv+eMn/fJo+zTf88ZP++TQBFRUv2ab/njJ/wB8mj7NN/zxk/75NAEVFS/Zpv8AnjJ/3yaPs03/ADxk/wC+TQBFRUv2ab/njJ/3yaPs03/PGT/vk0ARUVL9mm/54yf98mj7NN/zxk/75NAEVFS/Zpv+eMn/AHyaPs03/PGT/vk0ARUVL9mm/wCeMn/fJo+zTf8APGT/AL5NAEVFS/Zpv+eMn/fJo+zTf88ZP++TQBFRUv2ab/njJ/3yaPs03/PGT/vk0ARUVL9mm/54yf8AfJo+zTf88ZP++TQBFRUv2ab/AJ4yf98mj7NN/wA8ZP8Avk0ARUVL9mm/54yf98mj7NN/zxk/75NAEVFS/Zpv+eMn/fJo+zTf88ZP++TQBFRUv2ab/njJ/wB8mj7NN/zxk/75NAEVFS/Zpv8AnjJ/3yaPs03/ADxk/wC+TQBFRUv2ab/njJ/3yaPs03/PGT/vk0ARUVL9mm/54yf98mj7NN/zxk/75NAEVFS/Zpv+eMn/AHyaPs03/PGT/vk0ARVJb/6+L/fH86X7NN/zxk/75NSW9tP58X7mT74/hPrQI//Z';
+  const STUDIOS = [
+    { key: 'sw', name: 'Klean Studios Southwest', where: 'About 5 minutes from downtown Roanoke', price: '', model: 'sw',
+      gear: {
+        'Recording & monitoring': ['Yamaha HS8 monitors', 'PreSonus Eris Sub 8 subwoofer', 'Neumann TLM 103', 'Stellar X2 Vintage', 'Shure SM7B', 'Logic Pro X', 'Ableton Live'],
+        'Instruments': ['Behringer XD8USB electronic drum kit', '5-string bass', 'Acoustic guitar', 'Keyboard', 'Synths', 'MIDI controllers']
+      },
+      about: 'Close to downtown and tailored to hip hop artists and small groups looking for quicker, smaller productions.',
+      price: '$50 an hour', addon: 'Add $20 to have anything from the session mixed and mastered.' },
+    { key: 'fc', name: 'Klean Studios Fincastle', where: 'About 40 minutes from downtown Roanoke', price: '', model: null, gear: null }
+  ];
+
+  (() => {
+    const $ = id => document.getElementById(id);
+    const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const base = BOOKING.base.replace(/\/+$/, '');
+    const st = { loc: null };
+    $('st-loc').innerHTML = STUDIOS.map(x => `<button type="button" class="lv-opt" role="radio" aria-checked="false" data-v="${x.key}"><b>${esc(x.name)}</b><span>${esc(x.where)}</span><small>${x.model ? '&#9679; See it in 3D' : '&#9679; 3D room coming soon'}</small></button>`).join('');
+    const update = () => {
+      const x = STUDIOS.find(k => k.key === st.loc);
+      document.querySelectorAll('#st-loc .lv-opt').forEach(b => b.setAttribute('aria-checked', b.dataset.v === st.loc));
+      $('st-room').hidden = !x;
+      const send = $('st-send');
+      if (!x) { $('st-go').setAttribute('aria-disabled', 'true'); return; }
+      $('st-room-h').textContent = x.name;
+      $('st-3d').hidden = !x.model; $('st-soon').hidden = !!x.model;
+      $('st-gear').innerHTML = x.gear ? Object.entries(x.gear).map(([h, items]) => `<div><h4>${esc(h)}</h4><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('') : '';
+      $('st-price-name').textContent = x.name.replace('Klean Studios ', '') + ' studio time';
+      $('st-price').textContent = x.price || 'Price range coming soon';
+      $('st-price-sub').textContent = x.addon || (x.where + '.'); $('st-about').hidden = !x.about; $('st-about').textContent = x.about || '';
+      $('st-go').setAttribute('aria-disabled', 'false');
+      $('st-sum').innerHTML = `<b>${esc(x.name)}</b><br>${esc(x.where)}` + (x.price ? `<br><b class="mt-sum-p">${esc(x.price)}</b>${x.addon ? ', +$20 for mix &amp; master' : ''}` : '');
+      const q = new URLSearchParams({ studio: x.name });
+      send.href = base ? `${base}/${BOOKING.types['studio-time']}?${q}` : '#'; send.target = '_blank'; send.rel = 'noopener'; send.removeAttribute('aria-disabled');
+    };
+    $('st-send').addEventListener('click', e => { if ($('st-send').getAttribute('aria-disabled')) e.preventDefault(); });
+    $('st-loc').addEventListener('click', e => { const b = e.target.closest('.lv-opt'); if (!b) return; st.loc = b.dataset.v; update();
+      const x = STUDIOS.find(k => k.key === st.loc); if (x.model) room.open(x.model); });
+
+    // ---------- the 3D room (three.js, loaded only when needed) ----------
+    const room = (() => {
+      const canvas = $('st-canvas'), wrap = $('st-3d');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let THREE, renderer, scene, cam, rg, walls = [], labelsOn = true, lightsOn = true, roomL = [], ledL = [], want = null, built = null, LS = 1;
+      let theta = -0.62, phi = 0.92, dist = 34, target, dragging = false, touched = false, raf = 0, visible = false;
+      const load = () => new Promise((res, rej) => {
+        if (window.THREE) return res(window.THREE);
+        const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        sc.onload = () => res(window.THREE); sc.onerror = rej; document.head.appendChild(sc);
+      });
+      const ACC = () => getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#7b7af7';
+      const MC = {};
+      const mat = (c, o = {}) => { const k = c + JSON.stringify(o); return MC[k] || (MC[k] = new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .75, metalness: .05 }, o))); };
+      const glow = c => MC['g' + c] || (MC['g' + c] = new THREE.MeshBasicMaterial({ color: c }));
+      const box = (g, w, h, d, c, x, y, z, o) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof c === 'object' ? c : mat(c, o)); m.position.set(x, y + h / 2, z); g.add(m); return m; };
+      const cyl = (g, r1, r2, h, c, x, y, z, seg = 18) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), typeof c === 'object' ? c : mat(c)); m.position.set(x, y + h / 2, z); g.add(m); return m; };
+      const disc = (g, r, c, x, y, z, rx = Math.PI / 2) => { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 24), typeof c === 'object' ? c : mat(c)); m.position.set(x, y, z); m.rotation.x = rx; g.add(m); return m; };
+      const rod = (g, p1, p2, r, c) => { const A = new THREE.Vector3(...p1), B = new THREE.Vector3(...p2), d = B.clone().sub(A);
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 8), mat(c, { metalness: .5, roughness: .4 })); m.position.copy(A).add(B).multiplyScalar(.5);
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); g.add(m); return m; };
+      const G = (x = 0, z = 0, ry = 0, parent = rg) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; parent.add(g); return g; };
+      const tex = (w, h, draw, rx = 1, ry = 1) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+        const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
+      const label = (text, sub) => {
+        const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 512; c.height = 128;
+        x.font = '600 44px system-ui, sans-serif'; const w = Math.max(x.measureText(text).width, sub ? (x.font = '400 30px system-ui, sans-serif', x.measureText(sub).width) : 0) + 40;
+        x.fillStyle = 'rgba(8,8,18,.85)'; const L = (512 - w) / 2; x.beginPath(); x.roundRect ? x.roundRect(L, 8, w, sub ? 112 : 70, 20) : x.rect(L, 8, w, sub ? 112 : 70); x.fill();
+        x.strokeStyle = ACC(); x.lineWidth = 3; x.stroke();
+        x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '600 44px system-ui, sans-serif'; x.fillText(text, 256, 58);
+        if (sub) { x.fillStyle = '#b8bad6'; x.font = '400 30px system-ui, sans-serif'; x.fillText(sub, 256, 100); }
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true }));
+        s.scale.set(5 * LS, 1.25 * LS, 1); s.renderOrder = 10; s.userData.label = true; return s;
+      };
+      let sceneL = [];
+      // lights off: the room lights go out, the LED bars and the sign stay on and glow brighter
+      const setLights = () => { [...sceneL, ...roomL].forEach(l => { if (l.userData.on == null) l.userData.on = l.intensity; l.intensity = lightsOn ? l.userData.on : (l.userData.off || 0); });
+        ledL.forEach(l => { if (l.userData.on == null) { l.userData.on = l.intensity; l.userData.d = l.distance; } l.intensity = lightsOn ? l.userData.on : (l.userData.offI || l.userData.on * 2.6); l.distance = lightsOn ? l.userData.d : 30; l.decay = lightsOn ? 1 : 1.5; });
+        if (rg) rg.traverse(o => { if (o.userData.signBoost) o.visible = !lightsOn; if (o.userData.shade) o.material = lightsOn ? o.userData.shade[0] : o.userData.shade[1]; }); };
+      const tag = () => {};
+
+      // ---------- furniture & gear (feet; each built facing +z) ----------
+      const couch = (len, x, z, ry) => { const g = G(x, z, ry), C = 0x8e8b86, D = 0x7d7a75;
+        box(g, len, .75, 2.9, C, 0, .35, 0); [-1, 1].forEach(s => { box(g, .55, 1.3, 2.9, C, s * (len / 2 - .27), .35, 0); cyl(g, .07, .05, .35, 0x2a2420, s * (len / 2 - .3), 0, 1.1); cyl(g, .07, .05, .35, 0x2a2420, s * (len / 2 - .3), 0, -1.1); });
+        for (let i = 0; i < 3; i++) { const w = (len - 1.1) / 3, cx = -len / 2 + .55 + w * (i + .5); box(g, w - .05, .45, 2.1, D, cx, 1.1, .35); const b = box(g, w - .1, 1.25, .55, D, cx, 1.45, -.85); b.rotation.x = -.18; }
+        box(g, len - .1, 1.6, .55, C, 0, 1.0, -1.2);
+        const chk = new THREE.MeshStandardMaterial({ roughness: .9, map: tex(64, 64, (c, W, H) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = (i + j) % 2 ? '#111' : '#f2f2f2'; c.fillRect(i * 8, j * 8, 8, 8); } }) });
+        const pillow = (m, px) => { const o = box(g, 1.15, 1.0, .32, m, px, 1.5, -.45); o.rotation.x = -.22; };
+        pillow(0x16161a, -len / 2 + 1.05); pillow(chk, -len / 2 + 2.25); pillow(chk, len / 2 - 2.25); pillow(0x16161a, len / 2 - 1.05);
+        box(g, .62, .16, 2.0, 0x2c3440, len / 2 - .27, 1.65, .1); box(g, .1, .8, 2.0, 0x2c3440, len / 2 + .02, .95, .1);
+        return g; };
+      const coffee = (x, z, ry) => { const g = G(x, z, ry); box(g, 3.4, .12, 1.6, 0x1c1717, 0, 1.38, 0); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => box(g, .12, 1.38, .12, 0x1c1717, a * 1.55, 0, b * .68));
+        box(g, .7, .08, .55, 0xf1e6cf, .35, 1.5, .1); cyl(g, .12, .12, .3, 0xdfe6ea, -.6, 1.5, -.2); cyl(g, .09, .09, .15, 0xcc2222, -.95, 1.5, -.3); return g; };
+      const desk = (x, z, ry) => { const g = G(x, z, ry), cream = 0xe9dfc4;
+        box(g, 3.5, .12, 2.2, 0x5b341c, 0, 2.38, 0); box(g, 3.3, .32, 2.0, cream, 0, 2.06, 0); cyl(g, .07, .07, .06, 0x5b341c, 0, 2.2, 1.03);
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => cyl(g, .1, .08, 2.06, cream, a * 1.55, 0, b * .9));
+        box(g, 3.1, .07, .07, glow(0xff3030), 0, .55, -.95);
+        const red = new THREE.PointLight(0xff2a2a, 1.3, 11); red.userData.offI = 4.6; red.position.set(0, .45, -.7); g.add(red); ledL.push(red);
+        // display, laptop, interface, mat
+        box(g, .9, .08, .5, 0x222226, 0, 2.5, -.65); box(g, .12, .35, .12, 0x222226, 0, 2.5, -.65);
+        box(g, 4.3, 2.48, .12, 0x0d0d10, 0, 2.75, -.7); const scT = tex(1024, 576, (c, w, h) => { c.fillStyle = '#000'; c.fillRect(0, 0, w, h); });
+        { const im = new Image(); im.onload = () => { const c = scT.image.getContext('2d'); c.drawImage(im, 32, 0, 960, 576); scT.needsUpdate = true; kick(); }; im.src = KLEAN_LOGO; }
+        const sc = new THREE.Mesh(new THREE.PlaneGeometry(4.15, 2.33), new THREE.MeshBasicMaterial({ map: scT })); sc.position.set(0, 3.99, -.63); g.add(sc);
+        box(g, 1.9, .01, 1.1, 0xdedede, 0, 2.5, .3); box(g, 1.0, .05, .7, 0xb9bcc4, 0, 2.51, .25); const lid = box(g, 1.0, .68, .03, 0xb9bcc4, 0, 2.55, -.08); lid.rotation.x = -.25;
+        box(g, .55, .2, .45, 0xc8cbd2, 1.1, 2.5, -.3); return g; };
+      const hs8 = (x, z, ry) => { const g = G(x, z, ry);
+        cyl(g, .45, .45, .05, 0x1a1a1e, 0, 0, 0); cyl(g, .07, .07, 3.0, 0x1a1a1e, 0, .05, 0); box(g, .72, .05, .72, 0x1a1a1e, 0, 3.05, 0);
+        box(g, .82, 1.31, 1.09, 0xf3f3f1, 0, 3.1, 0); const f = .55;
+        disc(g, .33, 0x1d1d1d, 0, 3.55, f, 0); disc(g, .2, 0xf6f6f6, 0, 3.55, f + .01, 0); disc(g, .11, 0x1d1d1d, 0, 4.07, f, 0); disc(g, .05, glow(0x7ad7ff), 0, 3.22, f, 0); return g; };
+      const micStand = (x, z, ry) => { const g = G(x, z, ry), K = 0x1a1a1e;
+        for (let i = 0; i < 3; i++) { const a = i * 2.09; rod(g, [0, 1.2, 0], [Math.cos(a) * 1, 0, Math.sin(a) * 1], .03, K); }
+        rod(g, [0, 0, 0], [0, 4.3, 0], .05, K); rod(g, [0, 4.3, -.9], [0, 5.0, .7], .035, K); cyl(g, .09, .09, .18, K, 0, 4.22, 0);
+        // mic: body, grille, shock mount ring
+        const mx = 0, my = 4.55, mz = .8;
+        cyl(g, .13, .12, .5, 0x2b2b30, mx, my, mz, 20); cyl(g, .135, .135, .32, 0xd5d5d8, mx, my + .5, mz, 20);
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(.135, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xd5d5d8, { metalness: .6, roughness: .35 })); cap.position.set(mx, my + .82, mz); g.add(cap);
+        [my + .15, my + .5].forEach(yy => { const t = new THREE.Mesh(new THREE.TorusGeometry(.24, .018, 6, 28), mat(K)); t.rotation.x = Math.PI / 2; t.position.set(mx, yy, mz); g.add(t); });
+        // isolation shield: curved, open toward the singer, red foam inside
+        const sh = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .95, 28, 1, true, Math.PI / 2, Math.PI), new THREE.MeshStandardMaterial({ color: 0x141416, side: THREE.FrontSide, roughness: .8 }));
+        sh.position.set(mx, my + .45, mz); g.add(sh);
+        const fo = new THREE.Mesh(new THREE.CylinderGeometry(.58, .58, .9, 28, 1, true, Math.PI / 2, Math.PI), new THREE.MeshStandardMaterial({ color: 0xb3201f, side: THREE.BackSide, roughness: 1 }));
+        fo.position.set(mx, my + .45, mz); g.add(fo); return g; };
+      const xStand = (x, z, ry, keys, T = 2.55) => { const g = G(x, z, ry), D = T - 2.55;
+        rod(g, [-.9, 0, 0], [.9, T, 0], .05, 0x1a1a1e); rod(g, [.9, 0, 0], [-.9, T, 0], .05, 0x1a1a1e);
+        [-.9, .9].forEach(a => rod(g, [a, .03, -.5], [a, .03, .5], .04, 0x1a1a1e)); [-.75, .75].forEach(a => rod(g, [a, T, -.5], [a, T, .5], .04, 0x1a1a1e));
+        box(g, keys, .3, 1.1, 0x141416, 0, 2.6 + D, 0); box(g, keys - .4, .04, .5, 0xf5f5f5, 0, 2.9 + D, .22);
+        for (let i = 0; i < 26; i++) if ([0, 1, 3, 4, 5].includes(i % 7)) box(g, .05, .05, .3, 0x0c0c0c, -keys / 2 + .3 + (i + .6) * (keys - .6) / 26, 2.92 + D, .12);
+        box(g, .6, .02, .25, 0xf3d23b, .6, 2.9 + D, -.3); return g; };
+      const pedestal = (x, z, ry, white, synthW, synthC) => { const g = G(x, z, ry), c = white ? 0xf2f2f0 : 0x1a1a1e;
+        box(g, .95, .08, .95, c, 0, 0, 0); cyl(g, .12, .12, 2.6, c, 0, .08, 0); box(g, 1.0, .05, .7, c, 0, 2.68, 0);
+        const sy = box(g, synthW, .2, .85, synthC, 0, 2.75, 0); sy.rotation.x = .12;
+        box(g, synthW - .25, .04, .35, synthC === 0x141416 ? 0xf5f5f5 : 0xfafafa, 0, 2.95, .25);
+        for (let i = 0; i < 6; i++) cyl(g, .05, .05, .06, synthC === 0x141416 ? 0x444 : 0x333, -synthW / 2 + .25 + i * .22, 2.95, -.22); return g; };
+      const lamp = (x, z) => { const g = G(x, z); cyl(g, .35, .38, .05, 0x111, 0, 0, 0); rod(g, [0, 0, 0], [0, 5.0, 0], .035, 0x111);
+        [[-.35, 4.7, .1], [.05, 5.35, .15], [.4, 4.95, -.05]].forEach(([a, b, c]) => { rod(g, [0, 4.4, 0], [a, b, c], .025, 0x111); const sh = cyl(g, .08, .2, .35, glow(0xfff3d8), a, b - .1, c); sh.rotation.z = -a * .9; sh.userData.shade = [glow(0xfff3d8), mat(0x55554f)]; });
+        const l = new THREE.PointLight(0xfff1d6, .5, 12); l.position.set(0, 5, 0); g.add(l); roomL.push(l); return g; };
+      const drums = (x, z, ry) => { const g = G(x, z, ry), F = 0x1c1c20, C = 0x8d8f96, RIM = 0x2a2a2e;
+        const meshTex = tex(64, 64, (c, w, h) => { c.fillStyle = '#4a4a50'; c.fillRect(0, 0, w, h); c.strokeStyle = '#5c5c63'; c.lineWidth = 1; for (let i = 0; i < 64; i += 3) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, h); c.moveTo(0, i); c.lineTo(w, i); c.stroke(); } }, 3, 3);
+        const headM = new THREE.MeshStandardMaterial({ map: meshTex, roughness: .95 });
+        const pad = (r, px, py, pz, tilt, tilty = 0, deep = .28) => { const p = new THREE.Group(); p.position.set(px, py, pz); p.rotation.set(tilt, tilty, 0); g.add(p);
+          cyl(p, r, r, deep, RIM, 0, -deep, 0, 28); const h = new THREE.Mesh(new THREE.CircleGeometry(r * .93, 28), headM); h.rotation.x = -Math.PI / 2; h.position.y = .005; p.add(h);
+          const t = new THREE.Mesh(new THREE.TorusGeometry(r, .035, 8, 32), mat(0x111114, { metalness: .4, roughness: .4 })); t.rotation.x = Math.PI / 2; p.add(t);
+          for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; box(p, .05, deep * .7, .05, C, Math.cos(a) * r, -deep * .85, Math.sin(a) * r); } return p; };
+        const cym = (r, px, py, pz, tilt, stand) => { const p = new THREE.Group(); p.position.set(px, py, pz); p.rotation.x = tilt; g.add(p);
+          const c = new THREE.Mesh(new THREE.CylinderGeometry(r * .18, r, .06, 36), mat(0x0e0e10, { roughness: .7 })); p.add(c); const bell = new THREE.Mesh(new THREE.SphereGeometry(r * .2, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x16161a)); bell.position.y = .02; p.add(bell);
+          if (stand) { rod(g, [px, 0, pz], [px, py - .05, pz], .035, C); for (let i = 0; i < 3; i++) { const a = i * 2.09 + .5; rod(g, [px, .9, pz], [px + Math.cos(a) * .7, 0, pz + Math.sin(a) * .7], .025, F); } } return p; };
+        // Behringer XD8USB layout: black rack, 10" mesh snare, three 8" mesh toms, hi-hat, crash and ride on arms
+        const RX = 1.7, BY = 2.35;
+        [-RX, RX].forEach(sx => { rod(g, [sx, 0, -.1], [sx, 2.9, -.1], .06, F); rod(g, [sx, .03, -.8], [sx, .03, .6], .05, F); });
+        rod(g, [-RX - .1, BY, -.1], [RX + .1, BY, -.1], .06, F);                           // front bar
+        rod(g, [-RX, 1.75, -.1], [-RX + .2, 1.75, 1.15], .05, F); rod(g, [RX, 1.75, -.1], [RX - .2, 1.75, 1.15], .05, F); // low side arms
+        const mount = (px, py, pz, fx, fy, fz) => rod(g, [fx, fy, fz], [px, py - .3, pz], .035, F);
+        // snare (left, in front of the player) on the left arm
+        pad(.42, -.8, 2.2, 1.0, .25); mount(-.8, 2.2, 1.0, -RX + .15, 1.75, 1.0); rod(g, [-RX + .15, 1.75, 1.0], [-.8, 1.75, 1.0], .035, F);
+        // two rack toms on the front bar, spread apart
+        pad(.34, -.55, 2.95, .25, .45); mount(-.55, 2.95, .25, -.55, BY, -.1);
+        pad(.34, .55, 2.95, .25, .45); mount(.55, 2.95, .25, .55, BY, -.1);
+        // third tom (floor tom position) on the right arm, clear of any bar above it
+        pad(.34, 1.0, 2.15, 1.0, .2, -.25); mount(1.0, 2.15, 1.0, RX - .15, 1.75, 1.0); rod(g, [RX - .15, 1.75, 1.0], [1.0, 1.75, 1.0], .035, F);
+        // cymbals on arms off the uprights: hi-hat out left past the snare, crash high left, ride right
+        cym(.42, -2.15, 3.05, .75, .12); rod(g, [-RX, 2.6, -.1], [-2.15, 3.0, .75], .035, F);
+        cym(.5, -1.15, 4.0, -.25, .3); rod(g, [-RX, 2.9, -.1], [-1.15, 3.95, -.25], .035, F);
+        cym(.5, 1.95, 3.55, .35, .25); rod(g, [RX, 2.9, -.1], [1.95, 3.5, .35], .035, F);
+        // module on the left upright
+        box(g, .65, .45, .2, 0x1d1d21, -1.7, 2.75, .08); for (let i = 0; i < 6; i++) cyl(g, .035, .035, .03, 0xbdbdc4, -1.95 + i * .1, 3.15, .2, 8);
+        // kick tower with mesh head
+        box(g, .22, 1.35, .45, F, 0, 0, .25); const kh = new THREE.Mesh(new THREE.CircleGeometry(.32, 28), headM); kh.position.set(0, .85, .48); g.add(kh);
+        const kr = new THREE.Mesh(new THREE.TorusGeometry(.32, .035, 8, 32), mat(0x111114)); kr.position.set(0, .85, .48); g.add(kr);
+        rod(g, [-.35, .03, .25], [.35, .03, .25], .04, F); rod(g, [0, .03, -.2], [0, .03, .5], .04, F);
+        // kick pedal: base plate, posts, cam, beater, footboard, heel plate
+        const pedal = (px, beater) => { const pz = .65; box(g, .32, .03, .95, 0x26262a, px, 0, pz + .35, { metalness: .6, roughness: .4 });
+          [-.13, .13].forEach(o => rod(g, [px + o, 0, pz], [px + o, .55, pz], .03, C)); const cam = cyl(g, .07, .07, .3, C, px, .48, pz, 12); cam.rotation.z = Math.PI / 2; cam.position.y = .55;
+          const fb = box(g, .24, .035, .8, 0x2f2f34, px, 0, 0, { metalness: .5, roughness: .45 }); fb.position.set(px, .2, pz + .48); fb.rotation.x = .28;
+          box(g, .26, .06, .22, 0x2f2f34, px, .02, pz + .9); rod(g, [px, .3, pz + .1], [px, .55, pz], .012, 0x777);
+          if (beater) { rod(g, [px, .55, pz], [px, 1.05, pz - .1], .015, C); const bt = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .1, 16), mat(0xe8e8e8)); bt.rotation.x = Math.PI / 2; bt.position.set(px, 1.05, pz - .12); g.add(bt); }
+          else { const hh = box(g, .3, .25, .4, 0x16161a, px, .03, pz - .05); } };
+        pedal(0, true); pedal(-1.0, false);
+        // throne
+        const th = cyl(g, .55, .5, .3, 0x111114, 0, 1.55, 1.95, 28); rod(g, [0, .5, 1.95], [0, 1.55, 1.95], .07, C);
+        for (let i = 0; i < 3; i++) { const a = i * 2.09 + .5; rod(g, [0, .55, 1.95], [Math.cos(a) * .7, 0, 1.95 + Math.sin(a) * .7], .035, C); }
+        return g; };
+      const guitar = (x, z, ry, bass) => { const g = G(x, z, ry), K = 0x1a1a1e;
+        // A-frame stand
+        rod(g, [-.42, 0, .32], [0, .42, .18], .025, K); rod(g, [.42, 0, .32], [0, .42, .18], .025, K); rod(g, [-.42, 0, .32], [.42, 0, .32], .02, K);
+        rod(g, [-.25, .32, .3], [.25, .32, .3], .03, 0x2a2a2e); rod(g, [0, 0, -.55], [0, .42, .18], .025, K); rod(g, [0, 0, -.55], [0, bass ? 2.95 : 2.55, -.42], .025, K);
+        const gg = new THREE.Group(); gg.position.set(0, .3, .3); gg.rotation.x = -.24; g.add(gg);
+        const ext = (pts, d, m, hole) => { const sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]); sh.splineThru(pts.slice(1).concat([pts[0]]).map(p => new THREE.Vector2(p[0], p[1]))); if (hole) { const hp = new THREE.Path(); hp.absarc(hole[0], hole[1], hole[2], 0, Math.PI * 2, true); sh.holes.push(hp); }
+          const geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: .015, bevelSize: .015, bevelSegments: 2, curveSegments: 40 }); geo.translate(0, 0, -d / 2);
+          const o = new THREE.Mesh(geo, m); gg.add(o); return o; };
+        const front = (o, z) => { o.position.z = z; gg.add(o); return o; };
+        const strings = (n, w0, w1, y0, y1, zf) => { const pts = []; for (let i = 0; i < n; i++) { const t = n > 1 ? i / (n - 1) - .5 : 0; pts.push(new THREE.Vector3(t * w0, y0, zf), new THREE.Vector3(t * w1, y1, zf)); }
+          gg.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xdedede }))); };
+        if (!bass) {
+          // dreadnought acoustic: spruce top, dark sides, rosewood board, 3+3 headstock
+          const half = [[.42, .06], [.62, .22], [.66, .45], [.6, .68], [.47, .87], [.42, .98], [.47, 1.15], [.47, 1.36], [.38, 1.55], [.2, 1.66]];
+          const pts = [[0, 0], ...half, [0, 1.67], ...half.slice().reverse().map(([a, b]) => [-a, b])];
+          const SH = [0, 1.18, .17];
+          ext(pts, .3, mat(0x5a3014, { roughness: .5, side: THREE.DoubleSide }), SH);
+          const top = ext(pts, .02, mat(0xe0b06a, { roughness: .45 }), SH); top.position.z = .17;
+          const back = ext(pts, .02, mat(0x3a2212, { roughness: .6 })); back.position.z = -.16;
+          const brace = box(gg, .5, .03, .04, 0x6b4a2a, 0, 1.0, -.13); const inner = new THREE.PointLight(0xffd9a0, 0, 1);
+          const ros = new THREE.Mesh(new THREE.RingGeometry(.18, .22, 40), mat(0x2b1a0f)); front(ros, .201).position.y = 1.18;
+          const pg = new THREE.Mesh(new THREE.CircleGeometry(.2, 24, -.4, 2.2), mat(0x1a0d08)); front(pg, .202).position.set(.08, 1.0, 0);
+          box(gg, .55, .06, .06, 0x2a160b, 0, .42, .2); box(gg, .38, .02, .03, 0xf2ead8, 0, .47, .22);
+          box(gg, .17, 1.45, .1, 0x5a3014, 0, 1.62, -.02); box(gg, .16, 1.15, .03, 0x24130a, 0, 1.62, .045);
+          for (let i = 1; i < 14; i++) box(gg, .16, .006, .035, 0xcfcfcf, 0, 1.62 + i * .082, .046);
+          [3, 5, 7, 9].forEach(f => { const d = new THREE.Mesh(new THREE.CircleGeometry(.018, 10), mat(0xf4f1e8)); front(d, .062).position.y = 1.62 + (f - .5) * .082; });
+          const hs = box(gg, .27, .6, .07, 0x24130a, 0, 3.07, -.04); hs.rotation.x = .2;
+          for (let i = 0; i < 3; i++) [-1, 1].forEach(s => { const t = cyl(gg, .035, .035, .12, 0xd9d2c2, s * .19, 3.2 + i * .17, -.08, 10); t.rotation.z = Math.PI / 2; });
+          strings(6, .2, .13, .45, 3.07, .085);
+        } else {
+          // jazz-style bass: offset sunburst body, tortoise guard, maple neck, 4-in-line headstock
+          const pts = [[0, 0], [.33, .05], [.5, .24], [.49, .5], [.39, .7], [.41, .86], [.47, 1.06], [.42, 1.3], [.3, 1.44], [.2, 1.34], [.13, 1.12], [-.13, 1.12], [-.2, 1.24], [-.29, 1.28], [-.37, 1.12], [-.35, .93], [-.3, .78], [-.42, .6], [-.5, .36], [-.45, .13], [-.29, .03]];
+          ext(pts, .15, mat(0xa83418, { roughness: .35, metalness: .1 }));
+          const burst = ext(pts.map(([a, b]) => [a * .78, .18 + b * .78]), .01, mat(0xe0772a, { roughness: .3 })); burst.position.z = .085;
+          const guard = ext([[.12, .3], [.36, .42], [.33, .72], [.3, 1.0], [.13, 1.12], [-.13, 1.12], [-.26, 1.02], [-.3, .8], [-.2, .62], [-.05, .55]], .006, mat(0x4a1f10, { roughness: .4 })); guard.position.z = .095;
+          box(gg, .32, .06, .05, 0x0c0c0e, 0, .62, .1); box(gg, .32, .06, .05, 0x0c0c0e, 0, .86, .1);
+          box(gg, .34, .08, .05, 0xc9c9cc, 0, .3, .1, { metalness: .8, roughness: .3 });
+          const cp = box(gg, .1, .45, .02, 0xc9c9cc, .3, .32, .09, { metalness: .8, roughness: .3 }); cp.rotation.z = .35;
+          box(gg, .14, 2.0, .08, 0xe7c27a, 0, 1.12, 0); for (let i = 1; i < 20; i++) box(gg, .14, .005, .02, 0xbfbfbf, 0, 1.12 + 2.0 - i * .095, .045);
+          [3, 5, 7, 9, 12].forEach(f => { const d = new THREE.Mesh(new THREE.CircleGeometry(.016, 10), mat(0x1a1a1a)); front(d, .042).position.y = 3.12 - (f - .5) * .095; });
+          const hs = ext([[-.07, 3.08], [.08, 3.08], [.1, 3.3], [.16, 3.55], [.12, 3.68], [-.02, 3.62], [-.09, 3.3]], .06, mat(0xe7c27a, { roughness: .35 })); hs.position.z = -.01;
+          for (let i = 0; i < 4; i++) { const k = cyl(gg, .03, .03, .16, 0xd0d0d4, -.13, 3.22 + i * .12, -.02, 10); k.rotation.z = Math.PI / 2; const e = box(gg, .07, .1, .02, 0xd0d0d4, -.24, 3.17 + i * .12, -.02); }
+          strings(4, .17, .1, .32, 3.1, .07);
+        }
+        return g; };
+      const nightstand = (x, z, ry) => { const g = G(x, z, ry), W = 0x5d3c22;
+        box(g, 1.5, 2.1, 1.3, W, 0, 0, 0); box(g, 1.4, .02, 1.2, 0x2b1b10, 0, 1.0, .06);
+        [-.7, .7].forEach(sx => { rod(g, [sx, 2.1, .4], [sx, 2.32, .4], .025, 0xb9bcc4); rod(g, [sx, 2.1, -.4], [sx, 2.6, -.4], .025, 0xb9bcc4); rod(g, [sx, 2.1, .4], [sx, 2.1, -.4], .025, 0xb9bcc4); });
+        const dj = new THREE.Group(); dj.position.set(0, 2.47, .02); dj.rotation.x = .3; g.add(dj);
+        box(dj, 1.9, .14, 1.0, 0x1b1b1f, 0, 0, 0); [-.55, .55].forEach(a => { cyl(dj, .26, .26, .04, 0x2d2d33, a, .14, -.05); cyl(dj, .1, .1, .05, 0xc8c8cc, a, .15, -.05); });
+        for (let i = 0; i < 8; i++) box(dj, .1, .03, .1, 0xd23c3c, -.75 + (i % 4) * .14 + (i > 3 ? 1.04 : 0), .14, .33);
+        for (let i = 0; i < 4; i++) box(dj, .05, .04, .22, 0x555a60, -.12 + i * .08, .14, .1);
+        const pad = box(g, 1.15, .1, .85, 0x222226, 0, 1.75, .55); pad.rotation.x = .1; for (let i = 0; i < 16; i++) box(g, .16, .03, .16, 0x3a3a40, -.39 + (i % 4) * .26, 1.86, .3 + Math.floor(i / 4) * .17);
+        box(g, .65, 1.5, 1.35, 0x0f0f12, 1.15, 0, -.05); box(g, .04, 1.1, .04, glow(0x6b7bff), 1.15, .2, .63); return g; };
+      const amp = (x, z, ry) => { const g = G(x, z, ry); box(g, 1.6, 1.55, 1.05, 0x111113, 0, 0, 0); box(g, 1.42, 1.0, .02, 0x2a2a2c, 0, .12, .53); box(g, 1.45, .25, .02, 0x1e1e20, 0, 1.15, .53);
+        for (let i = 0; i < 6; i++) cyl(g, .045, .045, .05, 0xf2f2f2, -.4 + i * .18, 1.55, .2);
+        const t = new THREE.Mesh(new THREE.TorusGeometry(.35, .025, 6, 32), mat(0xff2b2b)); t.rotation.x = Math.PI / 2; t.position.set(-.25, 1.58, -.1); g.add(t); return g; };
+      const chair = (x, z, ry, mesh) => { const g = G(x, z, ry), F = 0xb8b8c0;
+        for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; rod(g, [0, .3, 0], [Math.cos(a) * .9, .12, Math.sin(a) * .9], .04, F); const w = new THREE.Mesh(new THREE.SphereGeometry(.08, 8, 6), mat(0x111)); w.position.set(Math.cos(a) * .9, .08, Math.sin(a) * .9); g.add(w); }
+        cyl(g, .07, .07, 1.25, F, 0, .3, 0); const seat = cyl(g, .75, .7, .28, 0x151517, 0, 1.55, 0, 24); seat.scale.z = .9;
+        const back = box(g, 1.35, mesh ? 1.9 : 1.15, .14, 0x18181b, 0, mesh ? 2.0 : 2.0, -.68); back.rotation.x = -.12;
+        if (mesh) { rod(g, [-.62, 1.9, -.65], [.62, 3.6, -.8], .03, 0x333); rod(g, [.62, 1.9, -.65], [-.62, 3.6, -.8], .03, 0x333); } return g; };
+      const desk2 = (x, z, ry) => { const g = G(x, z, ry), K = 0x111114;
+        box(g, 3.2, .08, 1.6, K, 0, 2.4, 0); [-1, 1].forEach(s => { rod(g, [s * 1.4, 0, -.65], [s * 1.4, 2.4, .65], .045, 0xdddddd); rod(g, [s * 1.4, 0, .65], [s * 1.4, 2.4, -.65], .045, K); });
+        box(g, .35, .55, .45, K, -1.05, 2.48, -.4); box(g, .35, .55, .45, K, 1.05, 2.48, -.4);
+        box(g, .8, .55, .55, mat(0x7fe0c9, { transparent: true, opacity: .45 }), -.1, 2.48, -.35); box(g, .3, .45, .3, 0xcc2a2a, .55, 2.48, -.4); return g; };
+      const whiteboard = (x, z, ry) => { const g = G(x, z, ry); const b = box(g, 2.1, 2.9, .07, 0xf7f7f7, 0, 0, 0); b.rotation.x = -.18; b.position.z = .3;
+        const f = box(g, 2.2, 3.0, .05, 0xc9a56a, 0, -.05, -.03); f.rotation.x = -.18; f.position.z = .27; return g; };
+      const rug = (w, d, x, z, kind) => { const t = kind === 'shag' ? tex(256, 256, (c, W, H) => { c.fillStyle = '#111113'; c.fillRect(0, 0, W, H); for (let i = 0; i < 2600; i++) { const v = 10 + Math.random() * 34 | 0; c.strokeStyle = `rgb(${v},${v},${v + 2})`; c.lineWidth = 1 + Math.random() * 1.5; const x = Math.random() * W, y = Math.random() * H, a = Math.random() * 6.3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 5, y + Math.sin(a) * 5); c.stroke(); } }, w / 3, d / 3)
+          : kind === 'stripe'
+          ? tex(256, 256, (c, W, H) => { c.fillStyle = '#1b1b1d'; c.fillRect(0, 0, W, H); c.fillStyle = '#3a3a3e'; for (let i = 0; i < 12; i++) c.fillRect(0, i * 22 + 6, W, i % 3 ? 4 : 9); })
+          : tex(256, 256, (c, W, H) => { c.fillStyle = '#2d3e5c'; c.fillRect(0, 0, W, H); c.strokeStyle = '#d99a8a'; c.lineWidth = 14; c.strokeRect(14, 14, W - 28, H - 28); c.strokeStyle = '#e9d7b0'; c.lineWidth = 4; c.strokeRect(34, 34, W - 68, H - 68);
+              for (let i = 0; i < 18; i++) { c.fillStyle = i % 2 ? '#c9837a' : '#8fa6c9'; c.beginPath(); c.arc(50 + (i * 53) % 160, 60 + (i * 37) % 140, 9, 0, 7); c.fill(); } });
+        const sh = kind === 'shag', m = new THREE.Mesh(new THREE.BoxGeometry(w, sh ? .07 : .03, d), new THREE.MeshStandardMaterial({ map: t, roughness: 1, bumpMap: sh ? t : null, bumpScale: .04 })); m.position.set(x, sh ? .035 : .02, z); if (sh) m.geometry.translate(0, 0, 0); rg.add(m); };
+      const figure = (x, z, ry) => { const g = G(x, z, ry), m = mat(0x8f92c8), skin = mat(0xd9dbf0), dk = mat(0x22222a);
+        const part = (geo, px, py, pz, rz = 0, mt = m, sz = 1) => { const o = new THREE.Mesh(geo, mt); o.position.set(px, py, pz); o.rotation.z = rz; o.scale.z = sz; g.add(o); };
+        const limb = (r1, r2, l) => new THREE.CylinderGeometry(r1, r2, l, 14);
+        part(new THREE.SphereGeometry(.36, 22, 18), 0, 5.6, 0, 0, skin, .95); part(new THREE.SphereGeometry(.37, 22, 18, 0, Math.PI * 2, 0, Math.PI / 2.1), 0, 5.66, -.02, 0, dk);
+        part(limb(.14, .16, .35), 0, 5.12, 0, 0, skin); part(limb(.62, .48, 1.75), 0, 4.08, 0, 0, m, .55); part(limb(.5, .52, .5), 0, 3.05, 0, 0, dk, .6);
+        [-1, 1].forEach(s => { part(new THREE.SphereGeometry(.2, 14, 12), s * .64, 4.86, 0); part(limb(.16, .13, 1.15), s * .74, 4.28, 0, s * .1); part(limb(.13, .1, 1.05), s * .82, 3.2, .05, s * .05, skin);
+          part(new THREE.SphereGeometry(.12, 12, 10), s * .85, 2.6, .06, 0, skin); part(limb(.24, .17, 1.45), s * .27, 2.15, 0, 0, dk); part(limb(.17, .12, 1.35), s * .27, .78, 0, 0, dk);
+          const sh = new THREE.Mesh(new THREE.BoxGeometry(.32, .2, .72), m); sh.position.set(s * .27, .1, .14); g.add(sh); }); return g; };
+
+      // ---------- the room: walls hide themselves when they are between you and the room ----------
+      const shell = (W, L, H) => {
+        const fl = tex(512, 512, (c, w, h) => { for (let i = 0; i < 16; i++) { const v = 118 + ((i * 37) % 30); c.fillStyle = `rgb(${v - 5},${v - 42},${v - 72})`; c.fillRect(i * 32, 0, 31, h); c.fillStyle = 'rgba(40,20,8,.5)'; c.fillRect(i * 32, (i * 97) % h, 31, 2); } }, W / 6, L / 6);
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, L), new THREE.MeshStandardMaterial({ map: fl, roughness: .55 })); floor.rotation.x = -Math.PI / 2; floor.position.set(W / 2, 0, L / 2); rg.add(floor);
+        const outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W, H, L)), new THREE.LineBasicMaterial({ color: new THREE.Color(ACC()), transparent: true, opacity: .45 }));
+        outline.position.set(W / 2, H / 2, L / 2); rg.add(outline);
+        const wallMat = mat(0xd8d0c0, { roughness: .95 });
+        const mk = (len, x, z, ry, n) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; rg.add(g);
+          const pl = new THREE.Mesh(new THREE.PlaneGeometry(len, H), wallMat); pl.position.y = H / 2; g.add(pl);
+          box(g, len, .35, .05, 0xf0ece4, 0, 0, .03); const w = { g, len, p: new THREE.Vector3(x, H / 2, z), n }; walls.push(w); return w; };
+        return { desk: mk(W, W / 2, 0, 0, new THREE.Vector3(0, 0, 1)), near: mk(W, W / 2, L, Math.PI, new THREE.Vector3(0, 0, -1)),
+          couch: mk(L, 0, L / 2, Math.PI / 2, new THREE.Vector3(1, 0, 0)), win: mk(L, W, L / 2, -Math.PI / 2, new THREE.Vector3(-1, 0, 0)) };
+      };
+      // u: distance along the wall from its left end as seen from inside the room
+      const onWall = (w, u0, u1, v0, v1, color, glowIt) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(u1 - u0, v1 - v0), glowIt ? glow(color) : mat(color, { roughness: .9 }));
+        m.position.set(-w.len / 2 + (u0 + u1) / 2, (v0 + v1) / 2, .04); w.g.add(m); return m; };
+      const windowOn = (w, u0, u1) => { onWall(w, u0 - .25, u1 + .25, 2.6, 7.0, 0xf6f4ee); onWall(w, u0, u1, 2.8, 6.8, 0x1b2230).position.z = .05;
+        const bl = onWall(w, u0 - .1, u1 + .1, 5.2, 7.0, 0xeeeeea); bl.position.z = .07; for (let i = 0; i < 9; i++) { const s = onWall(w, u0 - .1, u1 + .1, 5.25 + i * .2, 5.28 + i * .2, 0xcfcfca); s.position.z = .08; }
+        const sash = onWall(w, u0, u1, 4.75, 4.85, 0xf6f4ee); sash.position.z = .08; };
+
+      const build = key => {
+        if (rg) { scene.remove(rg); rg.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map) o.material.map.dispose(); }); }
+        rg = new THREE.Group(); walls = [];
+        const narrow = cam.aspect < 1.3;
+        // Klean Studios Southwest: about 19 x 19 ft, 10 ft ceiling
+        const W = 19, L = 19, H = 10; rg.position.set(-W / 2, 0, -L / 2);
+        dist = 33 * (narrow ? 1.5 : 1); LS = narrow ? 1.7 : 1.15;
+        const w = shell(W, L, H);
+        const face = (x, z, px, pz) => Math.atan2(px - x, pz - z);
+        // desk wall (z = 0): kitchen pass-through on the left
+        onWall(w.desk, .6, 3.6, 0, 6.9, 0xefe9dc).position.z = .05; onWall(w.desk, .8, 3.4, 0, .9, 0xd9d6cf).position.z = .06;
+        onWall(w.desk, .5, 3.7, 6.9, 7.1, 0xf6f4ee).position.z = .06;
+        // window wall (x = W): one window, centred.  near wall (z = L): a window close to the drum corner, and the doorway
+        windowOn(w.win, L / 2 - 1.3, L / 2 + 1.3); windowOn(w.near, 1.2, 3.4);
+        onWall(w.near, W - 5.0, W - 2.2, 0, 6.9, 0x0b0b0e).position.z = .05;
+        // couch wall (x = 0): "Make it happen" LED sign, centred
+        { const c = document.createElement('canvas'); c.width = 1024; c.height = 480; const x = c.getContext('2d');
+          x.font = 'italic 600 150px "Brush Script MT", "Segoe Script", cursive'; x.textBaseline = 'middle'; x.textAlign = 'left';
+          const x0 = 512 - x.measureText('Make it').width / 2, kx = x0 + x.measureText('Ma').width;
+          const neon = (t, tx, ty) => { x.shadowColor = '#d84dff'; x.shadowBlur = 40; x.strokeStyle = '#e57cff'; x.lineWidth = 10; x.strokeText(t, tx, ty); x.shadowBlur = 18; x.fillStyle = '#fbe6ff'; x.fillText(t, tx, ty); };
+          neon('Make it', x0, 165); neon('happen', kx, 300);
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.44), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+          m.position.set(0, 5.5, .07); w.couch.g.add(m); const m2 = m.clone(); m2.material = m.material.clone(); m2.material.blending = THREE.AdditiveBlending; m2.position.z = .08; m2.userData.signBoost = true; w.couch.g.add(m2); const l = new THREE.PointLight(0xd84dff, .35, 7); l.userData.offI = 1.25; ledL.push(l); l.position.set(.9, 5.5, L / 2); rg.add(l); }
+
+        // rugs: fuzzy solid black. One from the couch wall out to the desk rug, the desk rug out to the lamp by the drums
+        rug(W - 6.8, 14.4, (W - 6.8) / 2, 8.9, 'shag'); rug(6.6, 12.8, W - 3.5, 6.75, 'shag'); rug(6.8, L - 13.15, W - 3.4, (L + 13.15) / 2, 'persian');
+        couch(8.0, 1.5, L / 2, Math.PI / 2); coffee(4.8, L / 2, Math.PI / 2);
+        amp(1.0, 4.55, Math.PI / 2);
+        guitar(7.0, 1.0, 0, false); guitar(8.4, 1.0, 0, true); nightstand(10.6, .75, 0);
+        // desk set diagonally in the corner, pulled off the walls a little; monitors spread out and turned toward the room
+        const dc = [W - 2.7, 2.7], dr = -Math.PI / 4;
+        desk(dc[0], dc[1], dr);
+        const ch = [W - 4.3, 4.3]; chair(ch[0], ch[1], face(ch[0], ch[1], dc[0], dc[1]), false);
+        hs8(W - 5.1, .6, face(W - 5.1, .6, W - 8, 8)); hs8(W - .6, 5.1, face(W - .6, 5.1, W - 8, 8));
+        // keyboards along the window wall; the tall 61-key centred in front of the window
+        const P = [W - 3.8, L / 2];
+        [[W - 1.55, L / 2 - 1.95, 'p', true, 1.7, 0xf0f0ee], [W - 1.0, L / 2, 'x'], [W - 1.55, L / 2 + 1.95, 'p', true, 1.6, 0x141416]].forEach(([x, z, k, wh, sw, sc]) => {
+          const ry = face(x, z, P[0], P[1]); if (k === 'x') xStand(x, z, ry, 3.2, 3.35); else pedestal(x, z, ry, wh, sw, sc); });
+        lamp(W - .7, 12.9);
+        { const lx = W - .35, lz = 14.1, g = G(lx, lz, face(lx, lz, W - 3.4, L - 4.2));
+          box(g, .5, .06, .35, 0x111114, 0, 0, 0); box(g, .16, 4.2, .1, 0x111114, 0, .06, -.04); box(g, .1, 4.0, .04, glow(0x37ff6b), 0, .16, .03);
+          const gl = new THREE.PointLight(0x37ff6b, .9, 10); gl.userData.offI = 1.3; gl.position.set(0, 2.2, .6); g.add(gl); ledL.push(gl); }
+        // drums: back of the kit squared to the guitar wall
+        const dk = [W - 3.4, L - 4.2]; drums(dk[0], dk[1], 0);
+        // vocal mic in front of the drums, open side toward the couch
+        const mp = [W - 7.2, L - 4.0]; micStand(mp[0], mp[1], face(mp[0], mp[1], 2.5, L / 2));
+        const sp = [W - 8.6, L - 4.6]; figure(sp[0], sp[1], face(sp[0], sp[1], mp[0], mp[1]));
+        // labels
+        tag('Yamaha monitors', 'with the main display', W - 2.7, 6.6, 2.7); tag('Vocal mic', 'isolation shield', mp[0] + 1.2, 8.3, mp[1] - .6);
+        tag('Keyboards', 'synth · 61-key · MIDI', W - 1.3, 5.6, L / 2); tag('Electronic drums', '', dk[0] + 1.2, 6.2, dk[1] + 1.2);
+        tag('DJ controller', 'Numark + Akai pads', 10.8, 3.6, .9); tag('Guitar + bass', '', 7.7, 5.0, .7); tag('Bass amp', 'Ibanez', 1.0, 2.6, 4.55);
+        tag('Couch', 'room for the band', 1.6, 3.4, L / 2 + 1.5); tag('6 ft person', 'for scale', sp[0] - .9, 6.7, sp[1] + .4);
+        scene.add(rg); built = key; setLights();
+        target = new THREE.Vector3(0, 2.2, .5); if (!touched) { theta = narrow ? -.35 : -.62; phi = narrow ? .85 : .92; }
+        kick();
+      };
+      const resize = () => { const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+      const tmp = () => new THREE.Vector3();
+      const frame = () => {
+        raf = 0; if (!visible || !renderer || !rg) return;
+        if (!touched && !still && !dragging) theta += .0012;
+        cam.position.set(target.x + dist * Math.sin(phi) * Math.sin(theta), target.y + dist * Math.cos(phi), target.z + dist * Math.sin(phi) * Math.cos(theta)); cam.lookAt(target);
+        walls.forEach(w => { const p = tmp().copy(w.p).add(rg.position); w.g.visible = tmp().copy(cam.position).sub(p).dot(w.n) > 0; });
+        renderer.render(scene, cam);
+        if ((!touched && !still) || dragging) raf = requestAnimationFrame(frame);
+      };
+      const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
+      const init = async () => {
+        THREE = await load();
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+        scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(38, 16 / 10, .5, 400);
+        const hemi = new THREE.HemisphereLight(0xfff4e6, 0x1a1410, .85); scene.add(hemi); hemi.userData.off = .07;
+        const key = new THREE.DirectionalLight(0xffffff, .75); key.position.set(-8, 22, 14); scene.add(key);
+        const ceil = new THREE.PointLight(0xfff1dc, .6, 30); ceil.position.set(0, 9.6, -2); scene.add(ceil);
+        sceneL = [hemi, key, ceil];
+        $('st-load').hidden = true; resize();
+        new ResizeObserver(() => { resize(); kick(); }).observe(wrap);
+        new IntersectionObserver(es => { visible = es[0].isIntersecting && !$('studiopage').hidden; kick(); }).observe(wrap);
+        const pts = new Map(); let pinch = 0;
+        const stop = () => { touched = true; $('st-hint').style.opacity = 0; };
+        canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); dragging = true; stop(); kick(); });
+        canvas.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const [px, py] = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+          if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) dist = Math.min(90, Math.max(8, dist * pinch / d)); pinch = d; }
+          else { theta -= (e.clientX - px) * .008; phi = Math.min(1.45, Math.max(.25, phi - (e.clientY - py) * .006)); } kick(); });
+        const up = e => { pts.delete(e.pointerId); pinch = 0; dragging = pts.size > 0; kick(); };
+        canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+        canvas.addEventListener('wheel', e => { e.preventDefault(); stop(); dist = Math.min(90, Math.max(8, dist * (1 + e.deltaY * .001))); kick(); }, { passive: false });
+        $('st-reset').addEventListener('click', () => { touched = false; if (want) build(want); });
+        $('st-lights').addEventListener('click', () => { lightsOn = !lightsOn; $('st-lights').setAttribute('aria-pressed', !lightsOn); $('st-lights').textContent = lightsOn ? 'Lights off' : 'Lights on'; setLights(); kick(); });
+        window.addEventListener('studio:open', () => { visible = true; kick(); });
+      };
+      let ready = null;
+      return { open: key => { want = key; visible = true;
+        (ready || (ready = init().catch(() => { $('st-load').textContent = 'The 3D view could not load here. The gear list below has everything.'; }))).then(() => { if (renderer && want) { resize(); if (built !== want) build(want); else kick(); } }); } };
+    })();
+    update();
+  })();
 
   /* ===== Shows I've worked (for live multitrack requests). Newest can go anywhere; past dates only show up. ===== */
   const SHOWS_WORKED = [
@@ -1748,7 +2554,7 @@
   })();
 
   (() => {
-    const views = { '': 'home', '#audio': 'audiopage', '#dev': 'devpage', '#multitracks': 'multipage' };
+    const views = { '': 'home', '#audio': 'audiopage', '#dev': 'devpage', '#multitracks': 'multipage', '#live': 'livepage', '#studio': 'studiopage' };
     const show = () => {
       const id = views[location.hash] || 'home';
       Object.values(views).forEach(v => { document.getElementById(v).hidden = v !== id; });
@@ -1756,6 +2562,8 @@
       const v = document.getElementById(id);
       v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
       window.scrollTo(0, 0);
+      if (id === 'livepage') window.dispatchEvent(new Event('live:open'));
+      if (id === 'studiopage') window.dispatchEvent(new Event('studio:open'));
     };
     document.querySelectorAll('.back').forEach(b => b.addEventListener('click', e => {
       if (b.dataset.to) return; // normal hash link
