@@ -448,6 +448,10 @@
   .lv-gl .nc-c { padding: 11px 14px 11px 44px; }
   .lv-gl .nc-c input { top: 12px; }
   @media (max-width: 640px) { .lv-gq { grid-template-columns: 1fr; } }
+  .lv-model { margin-top: 14px; }
+  .lv-model span::after { content: none !important; }
+  .lv-model input { font: inherit; font-size: 1rem; color: var(--ink); background: rgba(238,240,255,.04); border: 0; border-radius: 12px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--ring); width: 100%; }
+  .lv-model input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent), 0 0 16px rgba(var(--accent-rgb),.25); }
   .nc-dep { font-size: .88rem; color: var(--muted); }
   .nc-hint { font-size: .86rem; color: var(--muted); margin: -6px 0 12px; }
   .nc-svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -1183,8 +1187,8 @@
       <div class="mt-chips" id="lv-desk" role="radiogroup" aria-label="What I'll mix on">
         <button type="button" class="mt-chip" role="radio" aria-checked="false" data-v="Mixing console">A mixing console</button>
         <button type="button" class="mt-chip" role="radio" aria-checked="false" data-v="Rack mixer + iPad / tablet">A rack + iPad or tablet</button>
-        <button type="button" class="mt-chip" role="radio" aria-checked="false" data-v="Not sure">Not sure</button>
       </div>
+      <label class="nc-f lv-model" id="lv-model-w" hidden><span>What console is it?</span><input id="lv-model" autocomplete="off" placeholder="e.g. Yamaha CL5, Allen &amp; Heath SQ-6, Behringer X32"></label>
       <p class="mt-note lv-note">When you book, list the gear the venue has: the PA, the mixer, monitors, mics, stands and DI boxes.</p>
       <div class="lv-rate" data-k="eng" role="radiogroup" aria-label="Pricing">
         <button type="button" role="radio" aria-checked="false" data-r="hour"><span>Per hour</span><b data-p="hr"></b></button>
@@ -1578,7 +1582,7 @@
 
   (() => {
     const st = { gear: null, desk: null, cfg: '2', rate: null };
-    const HAVE = ['PA speakers', 'Subwoofers', 'Stage monitors', 'Microphones', 'Mic stands', 'XLR cables', 'DI boxes', 'Power and extension cords'];
+    const HAVE = ['Stage monitors', 'Microphones', 'Mic stands', 'XLR cables', 'DI boxes', 'Power and extension cords'];
     const NEED = ['Microphones', 'Mic stands', 'XLR cables', 'DI boxes', 'Stage monitors', 'Power and extension cords', 'Not sure yet'];
     const $ = id => document.getElementById(id);
     const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1589,7 +1593,7 @@
     $('lv-eng-price').textContent = `${LIVE_RIG.engineerOnly.price.hr} an hour`;
     $('lv-eng-sub').textContent = `or ${LIVE_RIG.engineerOnly.price.day} day rate. ${LIVE_RIG.engineerOnly.note} ${QUOTE}`;
     const box = (name, v, on) => `<label class="nc-c"><input type="checkbox" name="${name}" value="${esc(v)}"${on ? ' checked' : ''}><b>${esc(v)}</b></label>`;
-    $('lv-hasg').innerHTML = HAVE.map(v => box('lv-has', v, v === 'PA speakers')).join('');
+    $('lv-hasg').innerHTML = HAVE.map(v => box('lv-has', v)).join('');
     $('lv-needg').innerHTML = NEED.map(v => box('lv-need', v)).join('');
     const picks = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(i => i.value);
     document.querySelectorAll('#lv-hasg, #lv-needg').forEach(g => g.addEventListener('change', () => update()));
@@ -1605,19 +1609,22 @@
       document.querySelectorAll('.lv-rate').forEach(box => { const P = box.dataset.k === 'gear' ? LIVE_PRICE.gear : LIVE_PRICE.eng;
         box.querySelector('[data-p=hr]').textContent = P.hr + ' / hr'; box.querySelector('[data-p=day]').textContent = P.day;
         box.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.r === st.rate)); });
-      const ready = ((st.gear === 'have' && st.desk) || pk) && st.rate;
+      const isDesk = st.gear === 'have' && st.desk === 'Mixing console';
+      $('lv-model-w').hidden = !isDesk;
+      const model = $('lv-model').value.trim();
+      const ready = ((st.gear === 'have' && st.desk && (!isDesk || model)) || pk) && st.rate;
       $('lv-go').setAttribute('aria-disabled', !ready);
       const send = $('lv-send');
       if (ready) {
         const setup = pk ? pk.setup(cfg) : 'Engineer only: the venue has the full sound system';
         const price = pk ? pk.price : LIVE_RIG.engineerOnly.price;
         const need = picks('lv-need'), has = picks('lv-has');
-        $('lv-sum').innerHTML = pk ? `<b>${esc(pk.title)}</b><br>${esc(pk.short(cfg))}` + (need.length ? `<br>Also bringing: ${esc(need.join(', '))}` : '') : `<b>Engineer only</b><br>Mixing on: ${esc(st.desk)}`;
+        $('lv-sum').innerHTML = pk ? `<b>${esc(pk.title)}</b><br>${esc(pk.short(cfg))}` + (need.length ? `<br>Also bringing: ${esc(need.join(', '))}` : '') : `<b>Engineer only</b><br>Mixing on: ${esc(isDesk ? model : st.desk)}`;
         $('lv-sum').innerHTML += `<br><b class="mt-sum-p">${st.rate === 'day' ? esc(pr.day) + ' day rate' : esc(pr.hr) + ' per hour'}</b>, final quote after you book`;
-        const q = new URLSearchParams({ setup }); if (!pk) q.set('mix-on', st.desk); q.set('rate', st.rate === 'day' ? 'Day rate (6 hours or more)' : 'Per hour');
-        if (pk) { has.forEach(v => q.append('equipment-have', v)); need.forEach(v => q.append('equipment-need', v)); }
+        const q = new URLSearchParams({ setup }); if (!pk) { q.set('mix-on', st.desk); if (isDesk) q.set('console-model', model); } q.set('rate', st.rate === 'day' ? 'Day rate (6 hours or more)' : 'Per hour');
+        if (pk) { (has.length ? has : ['PA speakers']).forEach(v => q.append('equipment-have', v)); if (has.length) q.append('equipment-have', 'PA speakers'); need.forEach(v => q.append('equipment-need', v)); }
         send.href = base ? `${base}/${BOOKING.types['live-event']}?${q}` : '#'; send.target = '_blank'; send.rel = 'noopener'; send.removeAttribute('aria-disabled');
-      } else { $('lv-sum').textContent = st.gear && !st.rate ? 'Pick per hour or day rate above.' : 'Finish the steps above.'; send.href = '#'; send.setAttribute('aria-disabled', 'true'); send.removeAttribute('target'); }
+      } else { $('lv-sum').textContent = st.gear === 'have' && st.desk === 'Mixing console' && !$('lv-model').value.trim() ? 'Tell me what console it is above.' : st.gear && !st.rate ? 'Pick per hour or day rate above.' : 'Finish the steps above.'; send.href = '#'; send.setAttribute('aria-disabled', 'true'); send.removeAttribute('target'); }
     };
     $('lv-send').addEventListener('click', e => { if ($('lv-send').getAttribute('aria-disabled')) e.preventDefault(); });
     document.querySelectorAll('#lv-gear .lv-opt').forEach(b => b.addEventListener('click', () => {
@@ -1625,7 +1632,8 @@
       update();
     }));
     document.querySelectorAll('.lv-rate').forEach(box => box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.rate = b.dataset.r; update(); }));
-    document.querySelectorAll('#lv-desk .mt-chip').forEach(b => b.addEventListener('click', () => { st.desk = b.dataset.v; update(); }));
+    document.querySelectorAll('#lv-desk .mt-chip').forEach(b => b.addEventListener('click', () => { st.desk = b.dataset.v; update(); if (st.desk === 'Mixing console') $('lv-model').focus(); }));
+    $('lv-model').addEventListener('input', () => update());
 
     update();
   })();
