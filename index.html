@@ -441,6 +441,13 @@
   .cl-tags { display: flex; gap: 6px; flex-wrap: wrap; }
   .cl-tags span { font-size: .72rem; padding: 3px 9px; border-radius: 10px; background: rgba(var(--accent-rgb),.16); color: var(--ink); }
   @media (max-width: 640px) { .st-two { width: 100%; } .st-two .cta { flex: 1 1 100%; } .cl-bar .cta { flex: 1 1 40%; } }
+  .lv-gq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .lv-gq fieldset { border: 0; padding: 14px; border-radius: 14px; background: rgba(238,240,255,.03); box-shadow: inset 0 0 0 1px var(--ring); min-width: 0; }
+  .lv-gq legend { float: left; width: 100%; font: 600 .62rem var(--hud); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .lv-gl { clear: both; display: grid; gap: 8px; }
+  .lv-gl .nc-c { padding: 11px 14px 11px 44px; }
+  .lv-gl .nc-c input { top: 12px; }
+  @media (max-width: 640px) { .lv-gq { grid-template-columns: 1fr; } }
   .nc-dep { font-size: .88rem; color: var(--muted); }
   .nc-hint { font-size: .86rem; color: var(--muted); margin: -6px 0 12px; }
   .nc-svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -1160,14 +1167,14 @@
   <header class="sub-head">
     <p class="coords"><b>&#9679;</b> Live sound for your event <b>&#9679;</b></p>
     <h2>Book live sound</h2>
-    <p class="tag">Tell me what's already at your event. If the venue needs a mixer, I bring my Behringer X32. See it drawn to its real size before you book.</p>
+    <p class="tag">Tell me what's already at your event. If the venue has a PA but no console, I bring my Behringer X32.</p>
   </header>
   <div class="res mt">
     <section class="panel mt-step">
       <p class="mt-n"><b>1</b> What's at your event?</p>
       <div class="mt-opts" id="lv-gear" role="radiogroup" aria-label="Who brings the sound system">
         <button type="button" class="lv-opt" data-v="have" role="radio" aria-checked="false"><b>The venue has the full sound system</b><span>Speakers and something to mix on. I bring my ears and run it.</span></button>
-        <button type="button" class="lv-opt" data-v="console" role="radio" aria-checked="false"><b>The venue has speakers, but I need you to bring a mixer</b><span>I bring my Behringer X32 and mix through the venue's PA.</span></button>
+        <button type="button" class="lv-opt" data-v="console" role="radio" aria-checked="false"><b>The venue has a PA, but no console</b><span>I bring my Behringer X32 and mix through the venue's PA.</span></button>
       </div>
     </section>
 
@@ -1187,25 +1194,12 @@
     </section>
 
     <section class="panel mt-step" id="lv-bring" hidden>
-      <p class="mt-n"><b>2</b> <span id="lv-bring-h">What I bring</span></p>
-      <div class="lv-pk" id="lv-cfg" role="radiogroup" aria-label="How many subs" hidden></div>
-      <div class="lv-3d" id="lv-3d">
-        <canvas id="lv-canvas" aria-label="3D view of the selected sound setup on a stage" role="img"></canvas>
-        <div class="lv-tools">
-          <button type="button" id="lv-labels" aria-pressed="true">Labels</button>
-          <button type="button" id="lv-reset">Reset view</button>
-        </div>
-        <p class="lv-hint" id="lv-hint">Drag to turn it &middot; scroll or pinch to zoom</p>
-        <p class="lv-load" id="lv-load">Loading the stage&hellip;</p>
+      <p class="mt-n"><b>2</b> The gear</p>
+      <p class="nc-hint">My Behringer X32 comes with me. Check what the venue already has, and what else you need me to bring.</p>
+      <div class="lv-gq">
+        <fieldset><legend>What gear do you have?</legend><div class="lv-gl" id="lv-hasg"></div></fieldset>
+        <fieldset><legend>What gear do I need to bring?</legend><div class="lv-gl" id="lv-needg"></div></fieldset>
       </div>
-      <p class="lv-scale">My gear is drawn at its real size. The 6&nbsp;ft figure is there for scale, and the stage is an example size.</p>
-      <div class="lv-crowd" id="lv-crowd" hidden>
-        <p class="lv-crowd-h">How many people it covers</p>
-        <div id="lv-crowd-rows"></div>
-        <div class="lv-axis" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span></div>
-      </div>
-      <div class="lv-spec" id="lv-spec"></div>
-      <p class="mt-note lv-note" id="lv-bring-note"></p>
       <div class="lv-rate" data-k="gear" role="radiogroup" aria-label="Pricing">
         <button type="button" role="radio" aria-checked="false" data-r="hour"><span>Per hour</span><b data-p="hr"></b></button>
         <button type="button" role="radio" aria-checked="false" data-r="day"><span>Day rate</span><b data-p="day"></b><small>Day rate is anything 6 hours or more</small></button>
@@ -1575,7 +1569,7 @@
     packages: [
       { key: 'console', head: 'What I bring: my console', title: 'Engineer + my X32', price: LIVE_PRICE.gear,
         sub: 'I bring the console and mix through the venue\'s PA.',
-        setup: () => 'Engineer + my X32: the venue has speakers', short: () => 'Behringer X32 into the venue\'s PA',
+        setup: () => 'Engineer + my X32: the venue has a PA, but no console', short: () => 'Behringer X32 into the venue\'s PA',
         specs: () => ({ Console: 'Behringer X32 digital mixer', Inputs: '32 mic / line inputs', Mixes: '16 mix buses for monitors and effects, 25 motorized faders', Size: 'About 35 × 21 in', 'From the venue': 'The PA speakers, and power at front of house' }),
         note: LIVE_INCL + ' If front of house is far from the stage, tell me the distance so I bring the right cable run.',
         rig: { venuePA: true, stage: [24, 16] } }
@@ -1584,6 +1578,8 @@
 
   (() => {
     const st = { gear: null, desk: null, cfg: '2', rate: null };
+    const HAVE = ['PA speakers', 'Subwoofers', 'Stage monitors', 'Microphones', 'Mic stands', 'XLR cables', 'DI boxes', 'Power and extension cords'];
+    const NEED = ['Microphones', 'Mic stands', 'XLR cables', 'DI boxes', 'Stage monitors', 'Power and extension cords', 'Not sure yet'];
     const $ = id => document.getElementById(id);
     const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const base = BOOKING.base.replace(/\/+$/, '');
@@ -1592,25 +1588,19 @@
     const priceTxt = pr => `${pr.hr}/hr or ${pr.day}/day`;
     $('lv-eng-price').textContent = `${LIVE_RIG.engineerOnly.price.hr} an hour`;
     $('lv-eng-sub').textContent = `or ${LIVE_RIG.engineerOnly.price.day} day rate. ${LIVE_RIG.engineerOnly.note} ${QUOTE}`;
-    const full = LIVE_RIG.packages.find(k => k.configs);
-    $('lv-cfg').innerHTML = !full ? '' : full.configs.map(c => `<button type="button" role="radio" aria-checked="false" data-v="${c.key}"><b>${esc(c.name)}</b><span>${esc(c.fit)}</span></button>`).join('');
-    const MAX = 400, bar = (r, on, lab) => `<div class="lv-row${on ? ' on' : ''}"><span>${esc(lab)}</span><div class="lv-track"><div class="lv-bar" style="left:${r[0] / MAX * 100}%;width:${(r[1] - r[0]) / MAX * 100}%">${r[0]}–${r[1]}</div></div></div>`;
+    const box = (name, v, on) => `<label class="nc-c"><input type="checkbox" name="${name}" value="${esc(v)}"${on ? ' checked' : ''}><b>${esc(v)}</b></label>`;
+    $('lv-hasg').innerHTML = HAVE.map(v => box('lv-has', v, v === 'PA speakers')).join('');
+    $('lv-needg').innerHTML = NEED.map(v => box('lv-need', v)).join('');
+    const picks = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(i => i.value);
+    document.querySelectorAll('#lv-hasg, #lv-needg').forEach(g => g.addEventListener('change', () => update()));
 
     const update = () => {
       const pk = LIVE_RIG.packages.find(k => k.key === st.gear);
       $('lv-have').hidden = st.gear !== 'have'; $('lv-bring').hidden = !pk;
       document.querySelectorAll('#lv-gear .lv-opt').forEach(b => b.setAttribute('aria-checked', b.dataset.v === st.gear));
       document.querySelectorAll('#lv-desk .mt-chip').forEach(b => b.setAttribute('aria-checked', b.dataset.v === st.desk));
-      const cfg = pk && pk.configs ? pk.configs.find(c => c.key === st.cfg) : null;
-      $('lv-cfg').hidden = !cfg; $('lv-crowd').hidden = !cfg;
-      document.querySelectorAll('#lv-cfg button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === st.cfg));
-      if (cfg) $('lv-crowd-rows').innerHTML = ['indoor', 'outdoor'].map(w => `<div class="lv-cg"><p>${w === 'indoor' ? 'Indoor venue' : 'Outdoor event'}</p>${full.configs.map(c => bar(c[w], c.key === st.cfg, c.name)).join('')}</div>`).join('');
-      if (pk) {
-        $('lv-bring-h').textContent = pk.head;
-        $('lv-spec').innerHTML = Object.entries(pk.specs(cfg)).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-        $('lv-bring-note').textContent = pk.note;
-        $('lv-pk-name').textContent = pk.title; $('lv-pk-price').textContent = `${pk.price.hr} an hour`; $('lv-pk-sub').textContent = `or ${pk.price.day} day rate. ${pk.sub} ${QUOTE}`;
-      }
+      const cfg = null;
+      if (pk) { $('lv-pk-name').textContent = pk.title; $('lv-pk-price').textContent = `${pk.price.hr} an hour`; $('lv-pk-sub').textContent = `or ${pk.price.day} day rate. ${pk.sub} ${QUOTE}`; }
       const pr = pk ? LIVE_PRICE.gear : LIVE_PRICE.eng;
       document.querySelectorAll('.lv-rate').forEach(box => { const P = box.dataset.k === 'gear' ? LIVE_PRICE.gear : LIVE_PRICE.eng;
         box.querySelector('[data-p=hr]').textContent = P.hr + ' / hr'; box.querySelector('[data-p=day]').textContent = P.day;
@@ -1621,205 +1611,22 @@
       if (ready) {
         const setup = pk ? pk.setup(cfg) : 'Engineer only: the venue has the full sound system';
         const price = pk ? pk.price : LIVE_RIG.engineerOnly.price;
-        $('lv-sum').innerHTML = pk ? `<b>${esc(pk.title)}</b><br>${esc(pk.short(cfg))}` : `<b>Engineer only</b><br>Mixing on: ${esc(st.desk)}`;
+        const need = picks('lv-need'), has = picks('lv-has');
+        $('lv-sum').innerHTML = pk ? `<b>${esc(pk.title)}</b><br>${esc(pk.short(cfg))}` + (need.length ? `<br>Also bringing: ${esc(need.join(', '))}` : '') : `<b>Engineer only</b><br>Mixing on: ${esc(st.desk)}`;
         $('lv-sum').innerHTML += `<br><b class="mt-sum-p">${st.rate === 'day' ? esc(pr.day) + ' day rate' : esc(pr.hr) + ' per hour'}</b>, final quote after you book`;
         const q = new URLSearchParams({ setup }); if (!pk) q.set('mix-on', st.desk); q.set('rate', st.rate === 'day' ? 'Day rate (6 hours or more)' : 'Per hour');
+        if (pk) { has.forEach(v => q.append('equipment-have', v)); need.forEach(v => q.append('equipment-need', v)); }
         send.href = base ? `${base}/${BOOKING.types['live-event']}?${q}` : '#'; send.target = '_blank'; send.rel = 'noopener'; send.removeAttribute('aria-disabled');
       } else { $('lv-sum').textContent = st.gear && !st.rate ? 'Pick per hour or day rate above.' : 'Finish the steps above.'; send.href = '#'; send.setAttribute('aria-disabled', 'true'); send.removeAttribute('target'); }
     };
     $('lv-send').addEventListener('click', e => { if ($('lv-send').getAttribute('aria-disabled')) e.preventDefault(); });
     document.querySelectorAll('#lv-gear .lv-opt').forEach(b => b.addEventListener('click', () => {
       st.gear = b.dataset.v;
-      update(); if (st.gear !== 'have') stage.open(st.gear);
+      update();
     }));
     document.querySelectorAll('.lv-rate').forEach(box => box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.rate = b.dataset.r; update(); }));
-    $('lv-cfg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.cfg = b.dataset.v; update(); stage.open(st.gear); });
     document.querySelectorAll('#lv-desk .mt-chip').forEach(b => b.addEventListener('click', () => { st.desk = b.dataset.v; update(); }));
 
-    // ---------- the 3D stage (three.js, loaded only when needed) ----------
-    const stage = (() => {
-      const canvas = $('lv-canvas'), wrap = $('lv-3d');
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let THREE, renderer, scene, cam, rigGroup, labelsOn = true, want = null, loading = null;
-      let theta = 0.62, phi = 1.05, dist = 34, target, dragging = false, touched = false, items = [], t0 = 0, raf = 0, visible = false;
-      const DEF = { theta: 0.62, phi: 1.05 };
-      const load = () => loading || (loading = new Promise((res, rej) => {
-        if (window.THREE) return res(window.THREE);
-        const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-        sc.onload = () => res(window.THREE); sc.onerror = rej; document.head.appendChild(sc);
-      }));
-      const ACC = () => getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#7b7af7';
-      let dimMat, seamMat, edgeMat, bodyMat, darkMat, greyMat, figMat, glowMat, ghostMat, ghostEdge;
-      const mats = () => {
-        dimMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .7 });
-        seamMat = new THREE.LineBasicMaterial({ color: new THREE.Color(ACC()), transparent: true, opacity: .3 });
-        edgeMat = new THREE.LineBasicMaterial({ color: new THREE.Color(ACC()), transparent: true, opacity: .75 });
-        bodyMat = new THREE.MeshStandardMaterial({ color: 0x24243c, roughness: .5, metalness: .25 });
-        darkMat = new THREE.MeshStandardMaterial({ color: 0x07070d, roughness: .9 });
-        greyMat = new THREE.MeshStandardMaterial({ color: 0x9a9cc0, roughness: .35, metalness: .5 });
-        figMat = new THREE.MeshStandardMaterial({ color: 0x8f92c8, roughness: .7 });
-        glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(ACC()) });
-        ghostMat = new THREE.MeshBasicMaterial({ color: 0x8a8cb0, transparent: true, opacity: .07, depthWrite: false });
-        ghostEdge = new THREE.LineBasicMaterial({ color: 0x9a9cc0, transparent: true, opacity: .35 });
-      };
-      const solid = (geo, m = bodyMat, edges = true, em = edgeMat) => { const g = new THREE.Group(); g.add(new THREE.Mesh(geo, m)); if (edges) g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), em)); return g; };
-      const at = (o, x, y, z, ry = 0) => { o.position.set(x, y, z); o.rotation.y = ry; return o; };
-      let LS = 1;
-      const label = (text, sub) => {
-        const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 512; c.height = 128;
-        x.font = '600 44px system-ui, sans-serif'; const w = Math.max(x.measureText(text).width, sub ? (x.font = '400 30px system-ui, sans-serif', x.measureText(sub).width) : 0) + 40;
-        x.fillStyle = 'rgba(8,8,18,.82)'; const L = (512 - w) / 2; x.beginPath(); x.roundRect ? x.roundRect(L, 8, w, sub ? 112 : 70, 20) : x.rect(L, 8, w, sub ? 112 : 70); x.fill();
-        x.strokeStyle = ACC(); x.lineWidth = 3; x.stroke();
-        x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '600 44px system-ui, sans-serif'; x.fillText(text, 256, 58);
-        if (sub) { x.fillStyle = '#b8bad6'; x.font = '400 30px system-ui, sans-serif'; x.fillText(sub, 256, 100); }
-        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true }));
-        s.scale.set(6 * LS, 1.5 * LS, 1); s.userData.base = [6 * LS, 1.5 * LS]; s.renderOrder = 10; s.userData.label = true; return s;
-      };
-      // ---- gear ----
-      const TOP = { w: 1.12, h: 2.13, d: 1.46 }, SUB = { w: 1.69, h: 1.95, d: 2.49 }, POLE = 3;
-      const speaker = () => { const g = solid(new THREE.BoxGeometry(TOP.w, TOP.h, TOP.d)); const cone = new THREE.Mesh(new THREE.CylinderGeometry(.46, .46, .05, 28), darkMat); cone.rotation.x = Math.PI / 2; cone.position.set(0, -.3, TOP.d / 2 + .02); g.add(cone);
-        const horn = new THREE.Mesh(new THREE.BoxGeometry(.62, .3, .05), darkMat); horn.position.set(0, .62, TOP.d / 2 + .02); g.add(horn); return g; };
-      const sub = () => { const g = solid(new THREE.BoxGeometry(SUB.w, SUB.h, SUB.d)); const cone = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, .05, 32), darkMat); cone.rotation.x = Math.PI / 2; cone.position.set(0, .05, SUB.d / 2 + .02); g.add(cone); return g; };
-      const ghostPA = () => { const g = new THREE.Group(); g.add(at(solid(new THREE.BoxGeometry(SUB.w, SUB.h, SUB.d), ghostMat, true, ghostEdge), 0, SUB.h / 2, 0));
-        const pl = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, POLE, 8), ghostMat); pl.position.y = SUB.h + POLE / 2; g.add(pl);
-        g.add(at(solid(new THREE.BoxGeometry(TOP.w, TOP.h, TOP.d), ghostMat, true, ghostEdge), 0, SUB.h + POLE + TOP.h / 2, 0)); return g; };
-      const pole = h => { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, h, 10), greyMat); m.position.y = h / 2; g.add(m); return g; };
-      const rod = (p1, p2, r) => { const A = new THREE.Vector3(...p1), B = new THREE.Vector3(...p2), d = B.clone().sub(A);
-        const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 8), greyMat); m.position.copy(A).add(B).multiplyScalar(.5);
-        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return m; };
-      const tripod = h => { const g = new THREE.Group(), hub = 2.1, R = 1.35;
-        g.add(rod([0, 1.4, 0], [0, h, 0], .09));
-        for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3 + Math.PI / 6, fx = Math.cos(a) * R, fz = Math.sin(a) * R;
-          g.add(rod([0, hub, 0], [fx, 0, fz], .045));
-          g.add(rod([0, 1.4, 0], [fx * .55, hub * .45, fz * .55], .03)); }
-        return g; };
-      const wedge = () => { const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(1.5, 0); sh.lineTo(1.5, .55); sh.lineTo(.35, 1.05); sh.lineTo(0, 1.05); sh.lineTo(0, 0);
-        const geo = new THREE.ExtrudeGeometry(sh, { depth: 1.6, bevelEnabled: false }); geo.translate(-.75, 0, -.8); geo.rotateY(-Math.PI / 2); return solid(geo); };
-      const micStand = () => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.CylinderGeometry(.45, .5, .06, 20), greyMat); b.position.y = .03; g.add(b); g.add(pole(4.6));
-        const boom = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.6, 8), greyMat); boom.rotation.x = Math.PI / 2.6; boom.position.set(0, 4.85, .55); g.add(boom);
-        const mic = new THREE.Mesh(new THREE.CylinderGeometry(.09, .06, .55, 12), darkMat); mic.rotation.x = Math.PI / 2.6; mic.position.set(0, 5.15, 1.4); g.add(mic);
-        const grill = new THREE.Mesh(new THREE.SphereGeometry(.11, 12, 10), greyMat); grill.position.set(0, 5.27, 1.62); g.add(grill); return g; };
-      const table = (w, d) => { const g = new THREE.Group(); g.add(at(solid(new THREE.BoxGeometry(w, .12, d)), 0, 2.45, 0)); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 2.4, 8), greyMat); l.position.set(a * (w / 2 - .2), 1.2, b * (d / 2 - .2)); g.add(l); }); return g; };
-      const x32 = () => { const g = new THREE.Group(), w = 2.95, d = 1.73; g.add(table(4, 2.6));
-        const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(d, 0); sh.lineTo(d, .2); sh.lineTo(.5, .55); sh.lineTo(0, .62); sh.lineTo(0, 0);
-        const geo = new THREE.ExtrudeGeometry(sh, { depth: w, bevelEnabled: false }); geo.translate(-d / 2, 0, -w / 2); geo.rotateY(-Math.PI / 2); g.add(at(solid(geo), 0, 2.51, 0));
-        const scr = new THREE.Mesh(new THREE.PlaneGeometry(.75, .42), glowMat); scr.position.set(0, 3.08, -.45); scr.rotation.x = -.3; g.add(scr);
-        for (let i = 0; i < 25; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, .42), greyMat); f.position.set(-w / 2 + .18 + i * (w - .36) / 24, 2.82, .35); f.rotation.x = .2; g.add(f); }
-        return g; };
-      const desk = kind => { const g = new THREE.Group();
-        if (kind === 'rack') { g.add(table(3, 2)); g.add(at(solid(new THREE.BoxGeometry(1.6, .9, 1.4)), -.5, 2.96, 0)); const pad = solid(new THREE.BoxGeometry(.85, .06, .62), darkMat); pad.rotation.x = -.5; g.add(at(pad, .8, 2.75, .2));
-          const scr = new THREE.Mesh(new THREE.PlaneGeometry(.75, .54), glowMat); scr.rotation.x = -Math.PI / 2 - .5 + Math.PI; scr.rotation.x = -.5 - Math.PI / 2; scr.position.set(.8, 2.79, .21); g.add(scr); }
-        else { const w = kind === 'console' ? 4.2 : 2.6; g.add(table(w + .8, 2.6)); const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(2.1, 0); sh.lineTo(2.1, .25); sh.lineTo(0, .7); sh.lineTo(0, 0);
-          const geo = new THREE.ExtrudeGeometry(sh, { depth: w, bevelEnabled: false }); geo.translate(-1.05, 0, -w / 2); geo.rotateY(-Math.PI / 2); g.add(at(solid(geo), 0, 2.51, 0));
-          const scr = new THREE.Mesh(new THREE.PlaneGeometry(kind === 'console' ? 1.4 : .9, .5), glowMat); scr.position.set(0, 3.05, -.35); scr.rotation.x = -.35; scr.rotation.y = Math.PI; g.add(scr);
-          for (let i = 0; i < (kind === 'console' ? 16 : 8); i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(.06, .05, .5), greyMat); f.position.set(-w / 2 + .3 + i * (w - .6) / ((kind === 'console' ? 16 : 8) - 1), 2.95, .45); f.rotation.x = .2; g.add(f); } }
-        return g; };
-      const figure = () => { const g = new THREE.Group(), m = figMat, skin = new THREE.MeshStandardMaterial({ color: 0xd9dbf0, roughness: .7 });
-        const part = (geo, x, y, z, rz = 0, mat = m, sz = 1) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.rotation.z = rz; o.scale.z = sz; g.add(o); return o; };
-        const limb = (r1, r2, len) => new THREE.CylinderGeometry(r1, r2, len, 14);
-        part(new THREE.SphereGeometry(.36, 22, 18), 0, 5.6, 0, 0, skin, .95);           // head
-        part(new THREE.SphereGeometry(.37, 22, 18, 0, Math.PI * 2, 0, Math.PI / 2.1), 0, 5.66, -.02, 0, darkMat); // hair
-        part(limb(.14, .16, .35), 0, 5.12, 0, 0, skin);                                   // neck
-        part(limb(.62, .48, 1.75), 0, 4.08, 0, 0, m, .55);                                // torso
-        part(limb(.5, .52, .5), 0, 3.05, 0, 0, darkMat, .6);                              // hips / belt line
-        [-1, 1].forEach(s => {
-          part(new THREE.SphereGeometry(.2, 14, 12), s * .64, 4.86, 0);                   // shoulder
-          part(limb(.16, .13, 1.15), s * .74, 4.28, 0, s * .1);                           // upper arm
-          part(limb(.13, .1, 1.05), s * .82, 3.2, .05, s * .05, skin);                    // forearm
-          part(new THREE.SphereGeometry(.12, 12, 10), s * .85, 2.6, .06, 0, skin);        // hand
-          part(limb(.24, .17, 1.45), s * .27, 2.15, 0, 0, darkMat);                       // thigh
-          part(limb(.17, .12, 1.35), s * .27, .78, 0, 0, darkMat);                        // shin
-          const shoe = new THREE.Mesh(new THREE.BoxGeometry(.32, .2, .72), m); shoe.position.set(s * .27, .1, .14); g.add(shoe);
-        });
-        return g; };
-
-      const build = key => {
-        const pk = LIVE_RIG.packages.find(k => k.key === key), r = pk.rig, [SW, SD] = r.stage, H = 2, nSub = pk.configs ? pk.configs.find(c => c.key === st.cfg).subs : 0;
-        if (rigGroup) { scene.remove(rigGroup); rigGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map) o.material.map.dispose(); }); }
-        rigGroup = new THREE.Group(); items = [];
-        const add = (obj, delay, lab) => { obj.userData.d = delay; obj.scale.setScalar(.001); rigGroup.add(obj); items.push(obj); if (lab) { lab.userData.d = delay + .1; rigGroup.add(lab); items.push(lab); } return obj; };
-        const fz = SD / 2 + 20, sx = SW / 2 + 2, front = SD / 2 - 1.2, ty = SUB.h + POLE + TOP.h / 2;
-        target = new THREE.Vector3(0, 2.5, (fz - SD / 2) / 2); const narrow = cam.aspect < 1.3; dist = (20 + SW * 1.05) * (narrow ? 1.35 : 1); LS = (20 + SW * 1.05) / 34 * (narrow ? 1.75 : 1);
-        const line = pts => new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts.map(q => new THREE.Vector3(...q))), dimMat);
-        // a measured line with end ticks and its size in the middle
-        const dim = (p1, p2, tick, text, lp, d) => { const g = new THREE.Group(), T = (q, k) => q.map((v, j) => v + tick[j] * k);
-          g.add(line([p1, p2, T(p1, 1), T(p1, -1), T(p2, 1), T(p2, -1)])); add(g, d);
-          const l = label(text); l.userData.base = l.userData.base.map(v => v * .9); add(at(l, ...lp), d + .05); };
-        // stage deck, drawn as 4 x 8 ft platforms
-        const deck = solid(new THREE.BoxGeometry(SW, H, SD), new THREE.MeshStandardMaterial({ color: 0x101018, roughness: .9 })); deck.position.y = H / 2; add(deck, 0);
-        const seams = []; for (let x = -SW / 2 + 8; x < SW / 2 - .1; x += 8) seams.push([x, H + .02, -SD / 2], [x, H + .02, SD / 2]);
-        for (let z = -SD / 2 + 4; z < SD / 2 - .1; z += 4) seams.push([-SW / 2, H + .02, z], [SW / 2, H + .02, z]);
-        const sg = new THREE.Group(); sg.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seams.map(q => new THREE.Vector3(...q))), seamMat)); add(sg, .05);
-        add(at(label('Example stage', 'made of 4 × 8 ft decks'), -SW / 2 + 3, H + 1.2, -SD / 2 + .5), .05);
-        dim([-SW / 2, .05, SD / 2 + 3.4], [SW / 2, .05, SD / 2 + 3.4], [0, 0, .35], `${SW} ft wide`, [SW / 4, 1, SD / 2 + 3.8], .1);
-        dim([-SW / 2 - 1, .05, -SD / 2], [-SW / 2 - 1, .05, SD / 2], [.35, 0, 0], `${SD} ft deep`, [-SW / 2 - 1, 1, -SD / 4], .12);
-        dim([SW / 2 + .4, 0, SD / 2 + .4], [SW / 2 + .4, H, SD / 2 + .4], [.3, 0, 0], `${H} ft high`, [SW / 2 - .6, H + .9, SD / 2 + .6], .14);
-        // PA each side
-        [-1, 1].forEach((sd, i) => {
-          if (r.venuePA) { add(at(ghostPA(), sd * sx, 0, front), .2); if (i === 1) add(at(label("Venue's PA", 'not part of my gear'), sd * sx, ty + 2.4, front), .35); return; }
-          if (nSub === 1) add(at(tripod(ty - TOP.h / 2), sd * sx, 0, front), .2);
-          else { add(at(sub(), sd * sx, SUB.h / 2, front), .15); add(at(pole(POLE), sd * sx, SUB.h, front), .25); }
-          add(at(speaker(), sd * sx, ty, front), .3);
-          if (i === 1) {
-            add(at(label('VIO X12 top', '13.4 W × 25.5 H × 17.5 D in'), sd * sx, ty + 2.2, front), .4);
-            const tx = sd * (sx + 1.5), top = ty + TOP.h / 2;
-            dim([tx, 0, front], [tx, top, front], [.3, 0, 0], `${top.toFixed(1)} ft to the top`, [tx + 2.4, top - 1.4, front], .45);
-          }
-          if (i === 0 && nSub === 2) add(at(label('KW181 sub', '20.3 W × 23.4 H × 29.9 D in'), sd * sx, SUB.h + 1.6, front + 2.3), .45);
-        });
-        // one sub: on the floor, centered in front of the stage
-        if (nSub === 1 && !r.venuePA) { const sz = SD / 2 + SUB.d / 2 + .4; add(at(sub(), 0, SUB.h / 2, sz), .15); add(at(label('KW181 sub', '20.3 W × 23.4 H × 29.9 D in'), 0, SUB.h + 1.3, sz), .45); }
-        // front of house: the X32 faces the stage, about 20 ft back
-        add(at(x32(), 0, 0, fz, 0), .55);
-        add(at(label('Behringer X32', '35 in wide · front of house'), 0, 4.8, fz), .65);
-        // a 6 ft person on the stage for scale
-        add(at(figure(), -SW / 4, H, 1), .8); add(at(label('6 ft person', 'for scale'), -SW / 4, H + 7, 1), .85);
-        rigGroup.traverse(o => { if (o.userData.label) o.visible = labelsOn; });
-        scene.add(rigGroup);
-        t0 = performance.now();
-        if (!touched) { theta = cam.aspect < 1.3 ? .1 : DEF.theta; phi = cam.aspect < 1.3 ? .88 : DEF.phi; }
-        kick();
-      };
-      const resize = () => { const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-      const frame = now => {
-        raf = 0; if (!visible || !renderer) return;
-        const t = (now - t0) / 1000; let busy = false;
-        items.forEach(o => { const k = Math.min(1, Math.max(0, (t - (still ? 0 : o.userData.d)) / (still ? .001 : .45))); const e = k < 1 ? 1 - Math.pow(1 - k, 3) * (1 - k * .4) : 1; if (k < 1) busy = true; const v = Math.max(.001, e); if (o.userData.base) o.scale.set(o.userData.base[0] * v, o.userData.base[1] * v, 1); else o.scale.setScalar(v); });
-        if (!touched && !still && !dragging) { theta += .0016; busy = true; }
-        cam.position.set(target.x + dist * Math.sin(phi) * Math.sin(theta), target.y + dist * Math.cos(phi), target.z + dist * Math.sin(phi) * Math.cos(theta)); cam.lookAt(target);
-        renderer.render(scene, cam);
-        if (busy || dragging) raf = requestAnimationFrame(frame);
-      };
-      const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
-      const init = async () => {
-        THREE = await load(); mats();
-        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-        scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(38, 16 / 10, .5, 400);
-        scene.add(new THREE.HemisphereLight(0xc8ccff, 0x0a0a14, .9));
-        const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(10, 25, 22); scene.add(key);
-        const rim = new THREE.PointLight(new THREE.Color(ACC()), 1.2, 80); rim.position.set(0, 14, -14); scene.add(rim);
-        const grid = new THREE.GridHelper(120, 60, new THREE.Color(ACC()), 0x1c1c2e); grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
-        $('lv-load').hidden = true; resize();
-        new ResizeObserver(() => { resize(); kick(); }).observe(wrap);
-        new IntersectionObserver(es => { visible = es[0].isIntersecting && !document.getElementById('livepage').hidden; kick(); }).observe(wrap);
-        // drag to orbit, wheel / pinch to zoom
-        const pts = new Map(); let pinch = 0;
-        const stop = () => { touched = true; $('lv-hint').style.opacity = 0; };
-        canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); dragging = true; stop(); kick(); });
-        canvas.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const [px, py] = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
-          if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) dist = Math.min(140, Math.max(14, dist * pinch / d)); pinch = d; }
-          else { theta -= (e.clientX - px) * .008; phi = Math.min(1.45, Math.max(.35, phi - (e.clientY - py) * .006)); } kick(); });
-        const up = e => { pts.delete(e.pointerId); pinch = 0; dragging = pts.size > 0; };
-        canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-        canvas.addEventListener('wheel', e => { e.preventDefault(); stop(); dist = Math.min(140, Math.max(14, dist * (1 + e.deltaY * .001))); kick(); }, { passive: false });
-        $('lv-reset').addEventListener('click', () => { touched = false; if (want) build(want); });
-        $('lv-labels').addEventListener('click', () => { labelsOn = !labelsOn; $('lv-labels').setAttribute('aria-pressed', labelsOn); rigGroup && rigGroup.traverse(o => { if (o.userData.label) o.visible = labelsOn; }); kick(); });
-        window.addEventListener('live:open', () => { visible = true; kick(); });
-      };
-      let ready = null;
-      return { open: key => { want = key; visible = true;
-        (ready || (ready = init().catch(() => { $('lv-load').textContent = 'The 3D view could not load here. The gear list below has every detail.'; }))).then(() => { if (renderer && want) { resize(); build(want); } }); } };
-    })();
     update();
   })();
 
