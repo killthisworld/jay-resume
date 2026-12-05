@@ -56,7 +56,7 @@
     padding-block: 64px 48px; padding-inline: 16px;
     overflow-x: hidden;
   }
-  body.on-audio, body.on-multi, body.on-live, body.on-studio, body.on-studioform { --accent: #7b7af7; --accent-rgb: 123,122,247; }
+  body.on-audio, body.on-multi, body.on-live, body.on-studio, body.on-studioform, body.on-studioreturning, body.on-clients { --accent: #7b7af7; --accent-rgb: 123,122,247; }
   body.on-dev   { --accent: #8cff3d; --accent-rgb: 140,255,61; }
   body.on-dev .cta:not(.ghost):not([aria-disabled]) { color: #0d0d0d; }
   #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -414,6 +414,33 @@
   .nc input:not([type=checkbox]):focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent), 0 0 16px rgba(var(--accent-rgb),.25); }
   .nc input::placeholder { color: var(--faint); }
   .nc input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #ff6b8a; }
+  .st-two { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; flex: none; }
+  .st-two .cta { white-space: nowrap; }
+  .st-two .cta[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  .key { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 5; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 9px; border-radius: 17px; color: var(--muted); text-decoration: none; opacity: .22; transition: opacity .2s, background .2s; font: 600 .62rem var(--hud); letter-spacing: .16em; text-transform: uppercase; }
+  .key:hover, .key:focus-visible { opacity: .8; outline: none; }
+  .key svg { width: 16px; height: 16px; }
+  .key span { display: none; }
+  .key.in { opacity: 1; color: var(--ink); background: rgba(var(--accent-rgb),.18); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb),.6); padding: 0 14px 0 11px; }
+  .key.in span { display: inline; }
+  body.on-clients .key { display: none; }
+  .cl-row { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+  .cl-row .nc-f { flex: 1 1 260px; }
+  .cl-row .nc-f span::after { content: none; }
+  .cl-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .cl-bar input { flex: 1 1 240px; }
+  .cl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 10px; }
+  .cl-card { padding: 18px 18px 16px; display: grid; gap: 8px; align-content: start; }
+  .cl-card h3 { font-size: 1.1rem; font-weight: 600; }
+  .cl-card h3 small { display: block; font-size: .82rem; color: var(--accent); font-weight: 600; letter-spacing: .02em; margin-top: 2px; }
+  .cl-card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .86rem; }
+  .cl-card dt { color: var(--faint); }
+  .cl-card dd { color: var(--ink); overflow-wrap: anywhere; }
+  .cl-card a { color: var(--accent); }
+  .cl-card .cl-when { font-size: .74rem; color: var(--faint); }
+  .cl-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cl-tags span { font-size: .72rem; padding: 3px 9px; border-radius: 10px; background: rgba(var(--accent-rgb),.16); color: var(--ink); }
+  @media (max-width: 640px) { .st-two { width: 100%; } .st-two .cta { flex: 1 1 100%; } .cl-bar .cta { flex: 1 1 40%; } }
   .nc-dep { font-size: .88rem; color: var(--muted); }
   .nc-hint { font-size: .86rem; color: var(--muted); margin: -6px 0 12px; }
   .nc-svc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -1230,9 +1257,9 @@
     </section>
 
     <section class="panel mt-step mt-go" id="st-go" aria-disabled="true">
-      <div><p class="mt-n"><b>3</b> New client form</p><p class="mt-sum" id="st-sum">Pick a studio above.</p>
-      <p class="price-note">Tell me who you are and what you need: tracking, mixing, mastering or all three. Then you'll pick the date, start time and how long you need the room. I'll confirm within 24 hours.</p></div>
-      <a class="cta" id="st-send" href="#studio-form" aria-disabled="true">New client form &#8594;</a>
+      <div><p class="mt-n"><b>3</b> Book your session</p><p class="mt-sum" id="st-sum">Pick a studio above.</p>
+      <p class="price-note">First time here? Fill out the new client form. Worked with me before? Choose returning client. Then you'll pick the date, start time and how long you need the room. I'll confirm within 24 hours.</p></div>
+      <div class="st-two"><a class="cta" id="st-send" href="#studio-form" aria-disabled="true">New client &#8594;</a><a class="cta ghost" id="st-ret" href="#studio-returning" aria-disabled="true">Returning client &#8594;</a></div>
     </section>
     <p class="mt-fine"><a href="#" data-link="klean-site" target="_blank" rel="noopener">More about Klean Studios &#8599;</a></p>
   </div>
@@ -1275,6 +1302,36 @@
       <div><p class="mt-n"><b>4</b> Pick a date</p><p class="mt-sum" id="nc-sum">Pick a studio above.</p>
       <p class="price-note" id="nc-err" role="alert">Next you'll pick the date, start time and how long you need the room. Your answers here come with you. I'll confirm within 24 hours.</p></div>
       <button class="cta" type="submit" id="nc-send">Pick a date &#8599;</button>
+    </section>
+  </form>
+</div>
+
+<div class="view" id="studioreturningpage" hidden>
+  <a class="back" href="#studio" data-to="#studio">&larr; Back to studio time</a>
+  <header class="sub-head">
+    <p class="coords"><b>&#9679;</b> Studio time at Klean Studios <b>&#9679;</b></p>
+    <h2>Returning client</h2>
+    <p class="tag">Welcome back. Enter the details you used on your new client form and I'll find you.</p>
+  </header>
+  <form class="res mt nc" id="rc" novalidate>
+    <section class="panel mt-step">
+      <p class="mt-n"><b>1</b> Studio</p>
+      <div class="mt-opts" id="rc-loc" role="radiogroup" aria-label="Studio location"></div>
+    </section>
+    <section class="panel mt-step">
+      <p class="mt-n"><b>2</b> About you</p>
+      <div class="nc-grid">
+        <label class="nc-f"><span>First name</span><input name="first" autocomplete="given-name" required></label>
+        <label class="nc-f"><span>Last name</span><input name="last" autocomplete="family-name" required></label>
+        <label class="nc-f"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="nc-f"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required placeholder="(540) 555-0123"></label>
+        <label class="nc-f nc-wide"><span>Artist name</span><input name="stage" autocomplete="off" required></label>
+      </div>
+    </section>
+    <section class="panel mt-step mt-go">
+      <div><p class="mt-n"><b>3</b> Pick a date</p><p class="mt-sum" id="rc-sum">Pick a studio above.</p>
+      <p class="price-note" id="rc-err" role="alert">I'll check you against your new client form, then open the calendar.</p></div>
+      <div class="st-two"><button class="cta" type="submit" id="rc-send">Pick a date &#8599;</button><a class="cta ghost" id="rc-new" href="#studio-form" hidden>New client form &#8594;</a></div>
     </section>
   </form>
 </div>
@@ -1366,6 +1423,8 @@
     base: 'https://cal.com/jaycruse',
     types: { 'live-event': 'live-audio-engineer', 'studio-time': 'studio-time', 'mix-master': 'mixing-mastering', 'shadow': 'hands-on-shadowing', 'dev-project': 'web-app-development', 'consult': 'consultation', 'multitracks': 'live-multitracks' }
   };
+  /* ===== Client forms go to Jay's "Client Forms" Google Sheet through its Apps Script web app. Paste the web app URL here. ===== */
+  const CLIENT_SHEET = 'https://script.google.com/macros/s/AKfycby1mDZrpD21cDsbJsWF1GN4Jwgqyp4ef2iSeJeLKKXki4srLi-talzYfXNncWeTdY7KGA/exec';
   /* ===== Fill in real links here. A link left as '' shows as "coming soon" or does nothing. ===== */
   const LINKS = {
     'email': '',            // e.g. 'mailto:you@example.com'
@@ -1810,9 +1869,9 @@
       $('st-price-sub').textContent = x.addon || (x.where + '.'); $('st-about').hidden = !x.about; $('st-about').textContent = x.about || '';
       $('st-go').setAttribute('aria-disabled', 'false');
       $('st-sum').innerHTML = `<b>${esc(x.name)}</b><br>${esc(x.where)}` + (x.price ? `<br><b class="mt-sum-p">${esc(x.price)}</b>${x.addon ? ', +$20 for mix &amp; master' : ''}` : '');
-      send.href = '#studio-form'; send.removeAttribute('aria-disabled');
+      send.href = '#studio-form'; send.removeAttribute('aria-disabled'); $('st-ret').removeAttribute('aria-disabled');
     };
-    $('st-send').addEventListener('click', e => { if ($('st-send').getAttribute('aria-disabled')) e.preventDefault(); });
+    ['st-send', 'st-ret'].forEach(id => $(id).addEventListener('click', e => { if ($(id).getAttribute('aria-disabled')) e.preventDefault(); }));
     $('st-loc').addEventListener('click', e => { const b = e.target.closest('.lv-opt'); if (!b) return; st.loc = b.dataset.v; update();
       const x = STUDIOS.find(k => k.key === st.loc); if (x.model) room.open(x.model); });
 
@@ -2651,7 +2710,7 @@
     $('nc-loc').addEventListener('click', e => { const b = e.target.closest('.lv-opt'); if (b) { loc = b.dataset.v; $('nc-loc').classList.remove('bad'); paint(); } });
     window.addEventListener('studioform:open', () => {
       const picked = document.querySelector('#st-loc .lv-opt[aria-checked="true"]');
-      if (picked) loc = picked.dataset.v;
+      if (preLoc) { loc = preLoc; preLoc = null; } else if (picked) loc = picked.dataset.v;
       paint();
     });
     const phone = v => { const d = v.replace(/[^\d+]/g, ''); if (d.startsWith('+')) return d; const n = d.replace(/\D/g, ''); return n.length === 10 ? '+1' + n : n.length === 11 && n[0] === '1' ? '+' + n : v.trim(); };
@@ -2681,12 +2740,70 @@
       svc.forEach(s => q.append('services', s));
       q.set('studio', x.name);
       if (x.addon && (svc.includes('Mixing') || svc.includes('Mastering'))) q.set('mix-master', 'true');
-      if (base) window.open(`${base}/${BOOKING.types['studio-time']}?${q}`, '_blank', 'noopener');
+      const tab = base ? window.open('', '_blank') : null;
+      const go = () => { const u = `${base}/${BOOKING.types['studio-time']}?${q}`; if (tab) { try { tab.opener = null; } catch (_) {} tab.location.href = u; } else if (base) location.href = u; };
+      if (CLIENT_SHEET) fetch(CLIENT_SHEET, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ first: v('first'), last: v('last'), email: v('email'), phone: phone(v('phone')), stage: v('stage'), social: url(v('social')), music: url(v('music')), services: svc, studio: x.name }) }).catch(() => {});
+      go();
+    });
+    let preLoc = null;
+    window.NC_PREFILL = d => { if (d.loc) preLoc = d.loc; Object.entries(d).forEach(([k, val]) => { if (f.elements[k] && val) f.elements[k].value = val; }); };
+  })();
+
+  // ---------- returning client: check against saved new client forms, then open the calendar ----------
+  (() => {
+    const $ = id => document.getElementById(id);
+    const f = $('rc'), base = BOOKING.base.replace(/\/+$/, '');
+    const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let loc = null;
+    $('rc-loc').innerHTML = STUDIOS.map(x => `<button type="button" class="lv-opt" role="radio" aria-checked="false" data-v="${x.key}"><b>${esc(x.name)}</b><span>${esc(x.where)}</span>${x.price ? `<small>${esc(x.price)}</small>` : ''}</button>`).join('');
+    const paint = () => {
+      document.querySelectorAll('#rc-loc .lv-opt').forEach(b => b.setAttribute('aria-checked', b.dataset.v === loc));
+      const x = STUDIOS.find(k => k.key === loc);
+      $('rc-sum').innerHTML = x ? `<b>${esc(x.name)}</b><br>${esc(x.where)}` + (x.price ? `<br><b class="mt-sum-p">${esc(x.price)}</b>` : '') + '<br><span class="nc-dep">First hour paid up front in full, as a deposit.</span>' : 'Pick a studio above.';
+    };
+    $('rc-loc').addEventListener('click', e => { const b = e.target.closest('.lv-opt'); if (b) { loc = b.dataset.v; paint(); } });
+    window.addEventListener('studioreturning:open', () => { const p = document.querySelector('#st-loc .lv-opt[aria-checked="true"]'); if (p) loc = p.dataset.v; paint(); });
+    const phone = v => { const d = v.replace(/[^\d+]/g, ''); if (d.startsWith('+')) return d; const n = d.replace(/\D/g, ''); return n.length === 10 ? '+1' + n : n.length === 11 && n[0] === '1' ? '+' + n : v.trim(); };
+    f.addEventListener('input', e => { if (e.target.name) e.target.removeAttribute('aria-invalid'); });
+    $('rc-new').addEventListener('click', () => { const v = n => (f.elements[n].value || '').trim(); window.NC_PREFILL && window.NC_PREFILL({ first: v('first'), last: v('last'), email: v('email'), phone: v('phone'), stage: v('stage'), loc }); });
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = n => (f.elements[n].value || '').trim(), err = $('rc-err'), bad = [];
+      ['first', 'last', 'email', 'phone', 'stage'].forEach(n => { const ok = n === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(n)) : n === 'phone' ? v(n).replace(/\D/g, '').length >= 10 : !!v(n); if (ok) f.elements[n].removeAttribute('aria-invalid'); else { f.elements[n].setAttribute('aria-invalid', 'true'); bad.push(n); } });
+      if (!loc) bad.push('loc');
+      $('rc-new').hidden = true;
+      if (bad.length) {
+        const words = { first: 'first name', last: 'last name', email: 'a valid email', phone: 'a phone number', stage: 'artist name', loc: 'a studio' };
+        err.textContent = 'Still needed: ' + bad.map(b => words[b]).join(', ') + '.'; err.classList.add('bad'); return;
+      }
+      const x = STUDIOS.find(k => k.key === loc), btn = $('rc-send');
+      const q = new URLSearchParams();
+      q.set('name', JSON.stringify({ firstName: v('first'), lastName: v('last') }));
+      q.set('email', v('email')); q.set('attendeePhoneNumber', phone(v('phone'))); q.set('stage-name', v('stage')); q.set('studio', x.name);
+      const tab = base ? window.open('', '_blank') : null;
+      btn.setAttribute('aria-disabled', 'true'); err.classList.remove('bad'); err.textContent = 'Checking…';
+      const check = CLIENT_SHEET ? fetch(`${CLIENT_SHEET}?${new URLSearchParams({ email: v('email'), phone: v('phone') })}`).then(r => r.json()) : Promise.resolve({ found: true });
+      check.then(r => {
+        if (r && r.found) {
+          err.textContent = 'Found you. Opening the calendar in a new tab. I’ll confirm within 24 hours.';
+          const u = `${base}/${BOOKING.types['studio-time']}?${q}`;
+          if (tab) { try { tab.opener = null; } catch (_) {} tab.location.href = u; } else location.href = u;
+        } else {
+          if (tab) tab.close();
+          err.classList.add('bad'); err.textContent = 'I couldn’t find a new client form with that email or phone. Fill out the new client form first. What you typed here comes with you.';
+          $('rc-new').hidden = false;
+        }
+      }).catch(() => {
+        if (tab) tab.close();
+        err.classList.add('bad'); err.textContent = 'Couldn’t check right now. Please try again in a minute.';
+      }).finally(() => btn.removeAttribute('aria-disabled'));
     });
   })();
 
+
   (() => {
-    const views = { '': 'home', '#audio': 'audiopage', '#dev': 'devpage', '#multitracks': 'multipage', '#live': 'livepage', '#studio': 'studiopage', '#studio-form': 'studioformpage' };
+    const views = { '': 'home', '#audio': 'audiopage', '#dev': 'devpage', '#multitracks': 'multipage', '#live': 'livepage', '#studio': 'studiopage', '#studio-form': 'studioformpage', '#studio-returning': 'studioreturningpage' };
     const show = () => {
       const id = views[location.hash] || 'home';
       Object.values(views).forEach(v => { document.getElementById(v).hidden = v !== id; });
@@ -2697,6 +2814,7 @@
       if (id === 'livepage') window.dispatchEvent(new Event('live:open'));
       if (id === 'studiopage') window.dispatchEvent(new Event('studio:open'));
       if (id === 'studioformpage') window.dispatchEvent(new Event('studioform:open'));
+      if (id === 'studioreturningpage') window.dispatchEvent(new Event('studioreturning:open'));
     };
     document.querySelectorAll('.back').forEach(b => b.addEventListener('click', e => {
       if (b.dataset.to) return; // normal hash link
@@ -2751,4 +2869,3 @@
 
 </body>
 </html>
-  
