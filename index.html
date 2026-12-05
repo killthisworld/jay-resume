@@ -1160,7 +1160,7 @@
   <header class="sub-head">
     <p class="coords"><b>&#9679;</b> Live sound for your event <b>&#9679;</b></p>
     <h2>Book live sound</h2>
-    <p class="tag">Tell me what's already at your event. If you need me to bring gear, see exactly what I bring, drawn to its real size, before you book.</p>
+    <p class="tag">Tell me what's already at your event. If the venue needs a mixer, I bring my Behringer X32. See it drawn to its real size before you book.</p>
   </header>
   <div class="res mt">
     <section class="panel mt-step">
@@ -1168,7 +1168,6 @@
       <div class="mt-opts" id="lv-gear" role="radiogroup" aria-label="Who brings the sound system">
         <button type="button" class="lv-opt" data-v="have" role="radio" aria-checked="false"><b>The venue has the full sound system</b><span>Speakers and something to mix on. I bring my ears and run it.</span></button>
         <button type="button" class="lv-opt" data-v="console" role="radio" aria-checked="false"><b>The venue has speakers, but I need you to bring a mixer</b><span>I bring my Behringer X32 and mix through the venue's PA.</span></button>
-        <button type="button" class="lv-opt" data-v="full" role="radio" aria-checked="false"><b>I need you to bring the whole sound system</b><span>I bring my PA, subs and X32, set it all up, run it and pack it out.</span></button>
       </div>
     </section>
 
@@ -1579,18 +1578,7 @@
         setup: () => 'Engineer + my X32: the venue has speakers', short: () => 'Behringer X32 into the venue\'s PA',
         specs: () => ({ Console: 'Behringer X32 digital mixer', Inputs: '32 mic / line inputs', Mixes: '16 mix buses for monitors and effects, 25 motorized faders', Size: 'About 35 × 21 in', 'From the venue': 'The PA speakers, and power at front of house' }),
         note: LIVE_INCL + ' If front of house is far from the stage, tell me the distance so I bring the right cable run.',
-        rig: { venuePA: true, stage: [24, 16] } },
-      { key: 'full', head: 'What I bring: the full PA', title: 'Engineer + full PA', price: LIVE_PRICE.gear,
-        sub: 'Delivered, set up, run and packed out.',
-        configs: [
-          { key: '1', name: '2 tops + 1 sub', fit: 'Smaller rooms and parties', subs: 1, indoor: [150, 250], outdoor: [100, 150], lb: 220 },
-          { key: '2', name: '2 tops + 2 subs', fit: 'Bigger rooms and full bands', subs: 2, indoor: [250, 400], outdoor: [150, 250], lb: 300 }
-        ],
-        setup: c => `Engineer + full PA: 2 tops + ${c.subs} sub${c.subs > 1 ? 's' : ''}`,
-        short: c => `2 VIO X12 tops · ${c.subs} KW181 sub${c.subs > 1 ? 's' : ''} · X32`,
-        specs: c => ({ Tops: '2 × dB Technologies VIO X12: 12 in + 1.4 in, 900 W each, 132 dB max', Subs: `${c.subs} × QSC KW181: 18 in, 1000 W each, down to about 39 Hz`, Console: 'Behringer X32: 32 inputs, 16 mix buses', 'Fits about': `${c.indoor[0]}–${c.indoor[1]} people indoors, ${c.outdoor[0]}–${c.outdoor[1]} outdoors`, 'From the venue': 'Power on each side of the stage and at front of house' }),
-        note: LIVE_INCL,
-        rig: { venuePA: false, stage: [24, 16] } }
+        rig: { venuePA: true, stage: [24, 16] } }
     ]
   };
 
@@ -1605,7 +1593,7 @@
     $('lv-eng-price').textContent = `${LIVE_RIG.engineerOnly.price.hr} an hour`;
     $('lv-eng-sub').textContent = `or ${LIVE_RIG.engineerOnly.price.day} day rate. ${LIVE_RIG.engineerOnly.note} ${QUOTE}`;
     const full = LIVE_RIG.packages.find(k => k.configs);
-    $('lv-cfg').innerHTML = full.configs.map(c => `<button type="button" role="radio" aria-checked="false" data-v="${c.key}"><b>${esc(c.name)}</b><span>${esc(c.fit)}</span></button>`).join('');
+    $('lv-cfg').innerHTML = !full ? '' : full.configs.map(c => `<button type="button" role="radio" aria-checked="false" data-v="${c.key}"><b>${esc(c.name)}</b><span>${esc(c.fit)}</span></button>`).join('');
     const MAX = 400, bar = (r, on, lab) => `<div class="lv-row${on ? ' on' : ''}"><span>${esc(lab)}</span><div class="lv-track"><div class="lv-bar" style="left:${r[0] / MAX * 100}%;width:${(r[1] - r[0]) / MAX * 100}%">${r[0]}–${r[1]}</div></div></div>`;
 
     const update = () => {
